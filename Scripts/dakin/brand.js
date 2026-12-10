@@ -13,23 +13,22 @@ const ASSETS = "Session/Meta/Images.xcassets";
 // in flat white so the app can tint it (#E6FF00 in dark, #000000 in light).
 const WORDMARK = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 282 40" width="100%" height="100%"><g fill="#FFFFFF"><rect x="0" y="0" width="7" height="40"/><rect x="144" y="0" width="7" height="40"/><rect x="206" y="0" width="7" height="40"/><rect x="230" y="0" width="7" height="40"/><rect x="275" y="0" width="7" height="40"/><polygon points="230,0 239,0 270,40 261,40"/></g><g fill="none" stroke="#FFFFFF" stroke-width="7" stroke-miterlimit="10"><path d="M13 3.5 H34 A16.5 16.5 0 0 1 34 36.5 H13"/><path d="M66 40 L94 5 L105.5 19.4"/><path d="M110.5 25.6 L122 40"/><path d="M187 2 L149 22"/><path d="M168 25 L187 38"/></g></svg>`;
 
-// App mark: a D shaped like a chat bubble with two dots, in a 100x100 box.
-// PROVISIONAL: drawn from AHMED's description because "Dakin app icon.svg" did not arrive;
-// swap BUBBLE for the paths in his file when it does.
+// App mark: AHMED's icon (a D shaped like a chat bubble with two dots), traced from his
+// 1024x1024 file (Scripts/dakin/app-icon.png) so it can also be drawn flat inside the app.
 const FLUO = "#E6FF00";
-const BUBBLE = (ink) =>
-  `<path d="M24 20 H50 A30 30 0 0 1 50 80 H38 L24 92 Z" fill="none" stroke="${ink}" stroke-width="9" stroke-linejoin="round"/><circle cx="42" cy="50" r="5.5" fill="${ink}"/><circle cx="59" cy="50" r="5.5" fill="${ink}"/>`;
-const mark = (ink, box = "12 12 76 84") =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}" width="100%" height="100%">${BUBBLE(ink)}</svg>`;
-const ICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%"><rect width="100" height="100" fill="${FLUO}"/><g transform="translate(50 52) scale(0.72) translate(-50 -56)">${BUBBLE("#000000")}</g></svg>`;
-const ROUNDED_ICON = ICON.replace('<rect width="100" height="100"', '<rect width="100" height="100" rx="22"');
+const BUBBLE_PATH =
+  "M256 145 H505 A311 311 0 0 1 505 767 H368 L212 878 L256 745 Z" +
+  " M350 456 a50 50 0 1 0 100 0 a50 50 0 1 0 -100 0 Z M484 456 a50 50 0 1 0 100 0 a50 50 0 1 0 -100 0 Z";
+const BUBBLE = (ink) => `<path d="${BUBBLE_PATH}" fill="${ink}" fill-rule="evenodd"/>`;
+const ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="100%" height="100%"><rect width="1024" height="1024" fill="${FLUO}"/>${BUBBLE("#000000")}</svg>`;
+const ROUNDED_ICON = ICON_SVG.replace('<rect width="1024" height="1024"', '<rect width="1024" height="1024" rx="225"');
 
 // The flat mark, white, for places Session tints (QR centre, small avatars).
-const MARK_FLAT = mark("#FFFFFF");
+const MARK_FLAT = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="200 133 628 757" width="100%" height="100%">${BUBBLE("#FFFFFF")}</svg>`;
 
 // Session's shield (recovery password) redrawn with the mark inside, white like the original.
 const SHIELD = "M54 4 L102 21 V60 C102 94 81 114 54 124 C27 114 6 94 6 60 V21 Z";
-const MARK_INNER = (ink) => `<g transform="translate(54 66) scale(0.52) translate(-50 -56)">${BUBBLE(ink)}</g>`;
+const MARK_INNER = (ink) => `<g transform="translate(54 66) scale(0.075) translate(-514 -511)">${BUBBLE(ink)}</g>`;
 const SHIELD_FILLED = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 128" width="100%" height="100%"><defs><mask id="m"><path d="${SHIELD}" fill="#fff"/>${MARK_INNER("#000")}</mask></defs><rect width="108" height="128" fill="#FFFFFF" mask="url(#m)"/></svg>`;
 const SHIELD_OUTLINE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 128" width="100%" height="100%"><path d="${SHIELD}" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>${MARK_INNER("#FFFFFF")}</svg>`;
 
@@ -85,10 +84,11 @@ async function imageSet(page, svg, dir, base, w, h) {
   await imageSet(page, SHIELD_FILLED, path.join(ASSETS, "Session/SessionShieldFilled.imageset"), "SessionShieldFilled", 108, 128);
   await imageSet(page, SHIELD_OUTLINE, path.join(ASSETS, "Session/SessionShield.imageset"), "SessionShield", 17, 20);
 
-  // App icon: full-bleed square; iOS rounds the corners. Xcode makes every size from it.
-  await render(page, ICON, 1024, 1024, path.join(ASSETS, "AppIcons/AppIcon.appiconset/Icon-1024.png"), {
-    background: FLUO,
-  });
+  // App icon: AHMED's file as given (1024x1024, opaque). Xcode makes every size from it.
+  fs.copyFileSync("Scripts/dakin/app-icon.png", path.join(ASSETS, "AppIcons/AppIcon.appiconset/Icon-1024.png"));
+
+  // Check the trace against his file.
+  await render(page, ICON_SVG, 1024, 1024, "/tmp/dakin-icon-trace.png", { background: FLUO });
 
   await browser.close();
 })();
