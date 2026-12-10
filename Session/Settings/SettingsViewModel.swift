@@ -828,7 +828,9 @@ class SettingsViewModel: SessionListScreenContent.ViewModelType, NavigationItemS
             elements: helpAndDataElements
         )
         
-        return [profileInfo, sessionId, sessionProAndCommunity, donationAndNetwork, settings, helpAndData]
+        // Dakin: no donation, path or Session Network rows
+        _ = donationAndNetwork
+        return [profileInfo, sessionId, sessionProAndCommunity, settings, helpAndData]
     }
     
     public var footerView: VersionFooterView {

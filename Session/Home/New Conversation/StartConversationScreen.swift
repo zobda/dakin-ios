@@ -63,24 +63,7 @@ struct StartConversationScreen: View {
                             )
                         )
                         
-                        Line(color: .borderSeparator)
-                            .padding(.leading, 38 + Values.smallSpacing)
-                            .padding(.trailing, -Values.largeSpacing)
-                        
-                        NewConversationCell(
-                            image: "Globe", // stringlint:ignore
-                            title: "communityJoin".localized()
-                        ) {
-                            let viewController = JoinOpenGroupVC(using: dependencies)
-                            self.host.controller?.navigationController?.pushViewController(viewController, animated: true)
-                        }
-                        .accessibility(
-                            Accessibility(
-                                identifier: "Join community",
-                                label: "Join community"
-                            )
-                        )
-                        
+                        // Dakin: communities removed
                         Line(color: .borderSeparator)
                             .padding(.leading, 38 + Values.smallSpacing)
                             .padding(.trailing, -Values.largeSpacing)

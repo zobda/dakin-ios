@@ -2222,6 +2222,9 @@ extension ConversationVC:
     // MARK: --action handling
     
     func joinOpenGroup(name: String?, url: String) {
+        // Dakin: communities are removed, so invitations do nothing
+        return
+        
         // Open groups can be unsafe, so always ask the user whether they want to join one
         let modal: ConfirmationModal = ConfirmationModal(
             info: ConfirmationModal.Info(

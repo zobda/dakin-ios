@@ -16,6 +16,15 @@ const WORDMARK = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 282 40" w
 // The D from the same drawing (bar plus arc, 54x40) with the same mint gradient.
 const D_MARK = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54 40" width="100%" height="100%"><defs><linearGradient id="d" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="54" y2="0"><stop offset="0" stop-color="#5CF2C2"/><stop offset="1" stop-color="#0EA37A"/></linearGradient></defs><rect x="0" y="0" width="7" height="40" fill="url(#d)"/><path d="M13 3.5 H34 A16.5 16.5 0 0 1 34 36.5 H13" fill="none" stroke="url(#d)" stroke-width="7" stroke-miterlimit="10"/></svg>`;
 
+// The same D in one flat colour, for the middle of QR codes (the app tints it).
+const D_FLAT = D_MARK.replace(/url\(#d\)/g, "#FFFFFF");
+
+// Session's shield (recovery password) redrawn with the D inside, in white like the original.
+const SHIELD = "M54 4 L102 21 V60 C102 94 81 114 54 124 C27 114 6 94 6 60 V21 Z";
+const D_INNER = `<g transform="translate(28 45) scale(0.96)"><rect x="0" y="0" width="7" height="40"/><path d="M13 3.5 H34 A16.5 16.5 0 0 1 34 36.5 H13" fill="none" stroke-width="7"/></g>`;
+const SHIELD_FILLED = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 128" width="100%" height="100%"><defs><mask id="m"><path d="${SHIELD}" fill="#fff"/><g fill="#000" stroke="#000">${D_INNER}</g></mask></defs><rect width="108" height="128" fill="#FFFFFF" mask="url(#m)"/></svg>`;
+const SHIELD_OUTLINE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 128" width="100%" height="100%"><path d="${SHIELD}" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/><g fill="#FFFFFF" stroke="#FFFFFF">${D_INNER}</g></svg>`;
+
 async function render(page, svg, w, h, file, { background = "transparent", inset = 0 } = {}) {
   await page.setViewportSize({ width: w, height: h });
   await page.setContent(
@@ -58,6 +67,17 @@ async function imageSet(page, svg, dir, base, w, h) {
   ]) {
     await imageSet(page, D_MARK, path.join(ASSETS, `Session/${set}.imageset`), set, w, h);
   }
+
+  // The QR centre logo: Session draws this tinted like the code itself.
+  await imageSet(page, D_FLAT, path.join(ASSETS, "Session/SessionWhite40.imageset"), "SessionWhite40", 54, 40);
+
+  // Small D used as the avatar for Session's own system account.
+  await imageSet(page, D_FLAT, path.join(ASSETS, "Session/SessionWhite16.imageset"), "SessionWhite16", 22, 16);
+  await imageSet(page, D_FLAT, path.join(ASSETS, "Session/SessionWhite24.imageset"), "SessionWhite24", 32, 24);
+
+  // Shields keep Session's sizes (the PDFs are replaced by PNGs).
+  await imageSet(page, SHIELD_FILLED, path.join(ASSETS, "Session/SessionShieldFilled.imageset"), "SessionShieldFilled", 108, 128);
+  await imageSet(page, SHIELD_OUTLINE, path.join(ASSETS, "Session/SessionShield.imageset"), "SessionShield", 17, 20);
 
   // App icon: white background, mint D in the middle. Xcode makes every size from it.
   await render(page, D_MARK, 1024, 1024, path.join(ASSETS, "AppIcons/AppIcon.appiconset/Icon-1024.png"), {

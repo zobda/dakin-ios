@@ -134,29 +134,7 @@ class ConversationSettingsViewModel: SessionTableViewModel, NavigatableStateHold
         viewModel: ConversationSettingsViewModel
     ) -> [SectionModel] {
             return [
-                SectionModel(
-                    model: .messageTrimming,
-                    elements: [
-                        SessionCell.Info(
-                            id: .messageTrimming,
-                            title: "conversationsMessageTrimmingTrimCommunities".localized(),
-                            subtitle: "conversationsMessageTrimmingTrimCommunitiesDescription".localized(),
-                            trailingAccessory: .toggle(
-                                state.trimOpenGroupMessagesOlderThanSixMonths,
-                                oldValue: previousState.trimOpenGroupMessagesOlderThanSixMonths,
-                                accessibility: Accessibility(
-                                    identifier: "Trim Communities - Switch"
-                                )
-                            ),
-                            onTap: { [dependencies = viewModel.dependencies] in
-                                dependencies.setAsync(
-                                    .trimOpenGroupMessagesOlderThanSixMonths,
-                                    !state.trimOpenGroupMessagesOlderThanSixMonths
-                                )
-                            }
-                        )
-                    ]
-                ),
+                // Dakin: community message trimming removed with communities
                 SectionModel(
                     model: .audioMessages,
                     elements: [

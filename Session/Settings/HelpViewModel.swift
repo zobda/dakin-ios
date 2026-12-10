@@ -64,88 +64,8 @@ class HelpViewModel: SessionTableViewModel, NavigatableStateHolder, ObservableTa
                     }
                 )
             ]
-        ),
-        SectionModel(
-            model: .translate,
-            elements: [
-                SessionCell.Info(
-                    id: .translate,
-                    title: "helpHelpUsTranslateSession"
-                        .localized(),
-                    trailingAccessory: .icon(
-                        UIImage(systemName: "arrow.up.forward.app")?
-                            .withRenderingMode(.alwaysTemplate),
-                        size: .small,
-                        pinEdges: [.right]
-                    ),
-                    onTap: {
-                        guard let url: URL = URL(string: Constants.urls.translate) else { return }
-                        
-                        UIApplication.shared.open(url)
-                    }
-                )
-            ]
-        ),
-        SectionModel(
-            model: .feedback,
-            elements: [
-                SessionCell.Info(
-                    id: .feedback,
-                    title: "helpWedLoveYourFeedback".localized(),
-                    trailingAccessory: .icon(
-                        UIImage(systemName: "arrow.up.forward.app")?
-                            .withRenderingMode(.alwaysTemplate),
-                        size: .small,
-                        pinEdges: [.right]
-                    ),
-                    onTap: {
-                        guard let url: URL = URL(string: Constants.urls.survey) else { return }
-                        
-                        UIApplication.shared.open(url)
-                    }
-                )
-            ]
-        ),
-        SectionModel(
-            model: .faq,
-            elements: [
-                SessionCell.Info(
-                    id: .faq,
-                    title: "helpFAQ".localized(),
-                    trailingAccessory: .icon(
-                        UIImage(systemName: "arrow.up.forward.app")?
-                            .withRenderingMode(.alwaysTemplate),
-                        size: .small,
-                        pinEdges: [.right]
-                    ),
-                    onTap: {
-                        guard let url: URL = URL(string: Constants.urls.faq) else { return }
-                        
-                        UIApplication.shared.open(url)
-                    }
-                )
-            ]
-        ),
-        SectionModel(
-            model: .support,
-            elements: [
-                SessionCell.Info(
-                    id: .support,
-                    title: "helpSupport".localized(),
-                    trailingAccessory: .icon(
-                        UIImage(systemName: "arrow.up.forward.app")?
-                            .withRenderingMode(.alwaysTemplate),
-                        size: .small,
-                        pinEdges: [.right]
-                    ),
-                    onTap: {
-                        guard let url: URL = URL(string: Constants.urls.support) else { return }
-                        
-                        UIApplication.shared.open(url)
-                    }
-                )
-            ]
         )
+        // Dakin: only log export until Dakin has its own support
     ]
     
     // MARK: - Functions

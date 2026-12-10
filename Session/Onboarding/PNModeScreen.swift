@@ -49,7 +49,16 @@ struct PNModeScreen: View {
         )
     ]
     
+    // Dakin: no choice screen; fast mode is chosen for the member automatically
     var body: some View {
+        ZStack(alignment: .center) {
+            ThemeColor(.backgroundPrimary).ignoresSafeArea()
+            ProgressView()
+        }
+        .onAppear { register() }
+    }
+    
+    private var sessionBody: some View {
         ZStack(alignment: .center) {
             ThemeColor(.backgroundPrimary).ignoresSafeArea()
             

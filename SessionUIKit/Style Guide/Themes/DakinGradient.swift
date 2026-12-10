@@ -1,4 +1,5 @@
-// Dakin: the mint gradient used by the main buttons, the + button and outgoing bubbles.
+// Dakin: the light mint gradient (main buttons, outgoing bubbles) and the
+// brand gradient (logo, icon, the + button).
 
 import UIKit
 import SwiftUI
@@ -11,6 +12,12 @@ public enum DakinGradient {
         UIColor(red: 92 / 255, green: 242 / 255, blue: 194 / 255, alpha: 1)
     ]
     public static let locations: [NSNumber] = [0, 0.35, 1]
+
+    // Brand: horizontal #5CF2C2 → #0EA37A
+    public static let brandColors: [UIColor] = [
+        UIColor(red: 92 / 255, green: 242 / 255, blue: 194 / 255, alpha: 1),
+        UIColor(red: 14 / 255, green: 163 / 255, blue: 122 / 255, alpha: 1)
+    ]
 
     public static var swiftUI: LinearGradient {
         LinearGradient(
@@ -28,14 +35,24 @@ public enum DakinGradient {
 public final class DakinGradientView: UIView {
     public override class var layerClass: AnyClass { CAGradientLayer.self }
 
-    public override init(frame: CGRect) {
+    public init(frame: CGRect, brand: Bool) {
         super.init(frame: frame)
         isUserInteractionEnabled = false
         let gradient = layer as! CAGradientLayer
-        gradient.colors = DakinGradient.uiColors.map { $0.cgColor }
-        gradient.locations = DakinGradient.locations
-        gradient.startPoint = CGPoint(x: 0, y: 0)
-        gradient.endPoint = CGPoint(x: 1, y: 1)
+        if brand {
+            gradient.colors = DakinGradient.brandColors.map { $0.cgColor }
+            gradient.startPoint = CGPoint(x: 0, y: 0.5)
+            gradient.endPoint = CGPoint(x: 1, y: 0.5)
+        } else {
+            gradient.colors = DakinGradient.uiColors.map { $0.cgColor }
+            gradient.locations = DakinGradient.locations
+            gradient.startPoint = CGPoint(x: 0, y: 0)
+            gradient.endPoint = CGPoint(x: 1, y: 1)
+        }
+    }
+
+    public override convenience init(frame: CGRect) {
+        self.init(frame: frame, brand: false)
     }
 
     required init?(coder: NSCoder) {

@@ -80,12 +80,12 @@ internal extension UIColor {
     static let classicDark5: UIColor = #colorLiteral(red: 0.6392156863, green: 0.6392156863, blue: 0.6392156863, alpha: 1)       // #A3A3A3
     static let classicDark6: UIColor = #colorLiteral(red: 1, green: 1, blue: 1, alpha: 1)       // #FFFFFF
     
-    static let classicLight0: UIColor = #colorLiteral(red: 0.0235294118, green: 0.1529411765, blue: 0.1058823529, alpha: 1)      // #06271B
-    static let classicLight1: UIColor = #colorLiteral(red: 0.3568627451, green: 0.4784313725, blue: 0.4392156863, alpha: 1)      // #5B7A70
-    static let classicLight2: UIColor = #colorLiteral(red: 0.862745098, green: 0.9333333333, blue: 0.9058823529, alpha: 1)      // #DCEEE7
-    static let classicLight3: UIColor = #colorLiteral(red: 0.862745098, green: 0.9333333333, blue: 0.9058823529, alpha: 1)      // #DCEEE7
-    static let classicLight4: UIColor = #colorLiteral(red: 0.8823529412, green: 0.9568627451, blue: 0.9254901961, alpha: 1)      // #E1F4EC
-    static let classicLight5: UIColor = #colorLiteral(red: 0.9450980392, green: 0.9803921569, blue: 0.9647058824, alpha: 1)      // #F1FAF6
+    static let classicLight0: UIColor = #colorLiteral(red: 0, green: 0, blue: 0, alpha: 1)      // #000000
+    static let classicLight1: UIColor = #colorLiteral(red: 0.4274509804, green: 0.4274509804, blue: 0.4274509804, alpha: 1)      // #6D6D6D
+    static let classicLight2: UIColor = #colorLiteral(red: 0.631372549, green: 0.6352941176, blue: 0.631372549, alpha: 1)      // #A1A2A1
+    static let classicLight3: UIColor = #colorLiteral(red: 0.8745098039, green: 0.8745098039, blue: 0.8745098039, alpha: 1)      // #DFDFDF
+    static let classicLight4: UIColor = #colorLiteral(red: 0.9411764706, green: 0.9411764706, blue: 0.9411764706, alpha: 1)      // #F0F0F0
+    static let classicLight5: UIColor = #colorLiteral(red: 0.9764705882, green: 0.9764705882, blue: 0.9764705882, alpha: 1)      // #F9F9F9
     static let classicLight6: UIColor = #colorLiteral(red: 1, green: 1, blue: 1, alpha: 1)      // #FFFFFF
     
     static let oceanDark0: UIColor = #colorLiteral(red: 0, green: 0, blue: 0, alpha: 1)         // #000000
@@ -168,12 +168,12 @@ internal extension Color {
     static let classicDark5: Color = Color(#colorLiteral(red: 0.6392156863, green: 0.6392156863, blue: 0.6392156863, alpha: 1))       // #A3A3A3
     static let classicDark6: Color = Color(#colorLiteral(red: 1, green: 1, blue: 1, alpha: 1))       // #FFFFFF
     
-    static let classicLight0: Color = Color(#colorLiteral(red: 0.0235294118, green: 0.1529411765, blue: 0.1058823529, alpha: 1))      // #06271B
-    static let classicLight1: Color = Color(#colorLiteral(red: 0.3568627451, green: 0.4784313725, blue: 0.4392156863, alpha: 1))      // #5B7A70
-    static let classicLight2: Color = Color(#colorLiteral(red: 0.862745098, green: 0.9333333333, blue: 0.9058823529, alpha: 1))      // #DCEEE7
-    static let classicLight3: Color = Color(#colorLiteral(red: 0.862745098, green: 0.9333333333, blue: 0.9058823529, alpha: 1))      // #DCEEE7
-    static let classicLight4: Color = Color(#colorLiteral(red: 0.8823529412, green: 0.9568627451, blue: 0.9254901961, alpha: 1))      // #E1F4EC
-    static let classicLight5: Color = Color(#colorLiteral(red: 0.9450980392, green: 0.9803921569, blue: 0.9647058824, alpha: 1))      // #F1FAF6
+    static let classicLight0: Color = Color(#colorLiteral(red: 0, green: 0, blue: 0, alpha: 1))      // #000000
+    static let classicLight1: Color = Color(#colorLiteral(red: 0.4274509804, green: 0.4274509804, blue: 0.4274509804, alpha: 1))      // #6D6D6D
+    static let classicLight2: Color = Color(#colorLiteral(red: 0.631372549, green: 0.6352941176, blue: 0.631372549, alpha: 1))      // #A1A2A1
+    static let classicLight3: Color = Color(#colorLiteral(red: 0.8745098039, green: 0.8745098039, blue: 0.8745098039, alpha: 1))      // #DFDFDF
+    static let classicLight4: Color = Color(#colorLiteral(red: 0.9411764706, green: 0.9411764706, blue: 0.9411764706, alpha: 1))      // #F0F0F0
+    static let classicLight5: Color = Color(#colorLiteral(red: 0.9764705882, green: 0.9764705882, blue: 0.9764705882, alpha: 1))      // #F9F9F9
     static let classicLight6: Color = Color(#colorLiteral(red: 1, green: 1, blue: 1, alpha: 1))      // #FFFFFF
     
     static let oceanDark0: Color = Color(#colorLiteral(red: 0, green: 0, blue: 0, alpha: 1))         // #000000

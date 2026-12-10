@@ -16,7 +16,7 @@ internal enum Theme_ClassicLight: ThemeColors {
         .danger: .dangerLight,
         .disabled: .disabledLight,
         .backgroundPrimary: .classicLight6,
-        .backgroundSecondary: .classicLight5,
+        .backgroundSecondary: .classicLight6,  // Dakin: sheets are white
         .textPrimary: .classicLight0,
         .textSecondary: .classicLight1,
         .borderSeparator: .classicLight3,
@@ -139,7 +139,7 @@ internal enum Theme_ClassicLight: ThemeColors {
         .danger: .dangerLight,
         .disabled: .disabledLight,
         .backgroundPrimary: .classicLight6,
-        .backgroundSecondary: .classicLight5,
+        .backgroundSecondary: .classicLight6,  // Dakin: sheets are white
         .textPrimary: .classicLight0,
         .textSecondary: .classicLight1,
         .borderSeparator: .classicLight2,

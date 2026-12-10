@@ -562,31 +562,7 @@ class PrivacySettingsViewModel: SessionTableViewModel, NavigationItemSource, Nav
                     ]
                 )
             )
-            sections.append(
-                SectionModel(
-                    model: .messageRequests,
-                    elements: [
-                        SessionCell.Info(
-                            id: .communityMessageRequests,
-                            title: "messageRequestsCommunities".localized(),
-                            subtitle: "messageRequestsCommunitiesDescription".localized(),
-                            trailingAccessory: .toggle(
-                                state.checkForCommunityMessageRequests,
-                                oldValue: previousState.checkForCommunityMessageRequests,
-                                accessibility: Accessibility(
-                                    identifier: "Community Message Requests - Switch"
-                                )
-                            ),
-                            onTap: { [dependencies = viewModel.dependencies] in
-                                dependencies.setAsync(
-                                    .checkForCommunityMessageRequests,
-                                    !state.checkForCommunityMessageRequests
-                                )
-                            }
-                        )
-                    ]
-                )
-            )
+            // Dakin: community message requests removed with communities
             sections.append(
                 SectionModel(
                     model: .readReceipts,

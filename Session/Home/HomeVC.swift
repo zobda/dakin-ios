@@ -165,20 +165,15 @@ public final class HomeVC: BaseVC, LibSessionRespondingViewController, UITableVi
         button.accessibilityLabel = "New conversation button"
         button.isAccessibilityElement = true
         button.clipsToBounds = true
+        // Dakin: a bold + so it reads clearly on the gradient
         button.setImage(
-            UIImage(named: "Plus")?
+            UIImage(systemName: "plus", withConfiguration: UIImage.SymbolConfiguration(pointSize: 22, weight: .bold))?
                 .withRenderingMode(.alwaysTemplate),
             for: .normal
         )
         button.contentMode = .center
         button.adjustsImageWhenHighlighted = false
         button.themeTintColor = .menuButton_icon
-        // Dakin: the + button shows the mint gradient
-        let gradient = DakinGradientView(
-            frame: CGRect(x: 0, y: 0, width: HomeVC.newConversationButtonSize, height: HomeVC.newConversationButtonSize)
-        )
-        gradient.autoresizingMask = [.flexibleWidth, .flexibleHeight]
-        button.insertSubview(gradient, at: 0)
         button.contentEdgeInsets = UIEdgeInsets(
             top: ((HomeVC.newConversationButtonSize - 24) / 2),
             leading: ((HomeVC.newConversationButtonSize - 24) / 2),
@@ -187,6 +182,16 @@ public final class HomeVC: BaseVC, LibSessionRespondingViewController, UITableVi
         )
         button.layer.cornerRadius = (HomeVC.newConversationButtonSize / 2)
         button.addTarget(self, action: #selector(createNewConversation), for: .touchUpInside)
+        // Dakin: the brand gradient sits behind the button so the dark + stays on top
+        let gradient = DakinGradientView(
+            frame: CGRect(x: 0, y: 0, width: HomeVC.newConversationButtonSize, height: HomeVC.newConversationButtonSize),
+            brand: true
+        )
+        gradient.layer.cornerRadius = (HomeVC.newConversationButtonSize / 2)
+        gradient.layer.masksToBounds = true
+        result.addSubview(gradient)
+        gradient.pin(to: result)
+        button.backgroundColor = .clear
         result.addSubview(button)
         button.pin(to: result)
         
