@@ -113,8 +113,6 @@
 	<key>UIAppFonts</key>
 	<array>
 		<string>ElegantIcons.ttf</string>
-		<string>IBMPlexSansArabic-Bold.ttf</string>
-		<string>IBMPlexSansArabic-Medium.ttf</string>
 		<string>SpaceMono-Bold.ttf</string>
 		<string>SpaceMono-Regular.ttf</string>
 	</array>
