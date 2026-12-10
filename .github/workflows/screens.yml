@@ -5,20 +5,17 @@ name: Screens
 
 on:
   workflow_dispatch:
-  workflow_run:
-    workflows: ["Simulator build"]
-    types: [completed]
-
-concurrency:
-  group: screens
-  cancel-in-progress: true
+  workflow_call:
+  push:
+    paths:
+      - .github/workflows/screens.yml
+      - Scripts/dakin/screens.py
 
 permissions:
   contents: write
 
 jobs:
   screens:
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: macos-15-intel
     timeout-minutes: 60
     env:
@@ -68,4 +65,4 @@ jobs:
           ls shots || exit 0
           gh release view screens-latest >/dev/null 2>&1 || gh release create screens-latest --prerelease --title "Screenshots" --notes "Simulator screenshots"
           gh release upload screens-latest shots/*.png --clobber
-          gh release edit screens-latest --notes "Screenshots of ${{ github.event.workflow_run.head_sha || github.sha }}"
+          gh release edit screens-latest --notes "Screenshots of ${{ github.sha }}"

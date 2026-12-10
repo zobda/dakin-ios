@@ -97,3 +97,7 @@ jobs:
           name: build-log
           path: build.log
           retention-days: 14
+
+  screens:
+    needs: build
+    uses: ./.github/workflows/screens.yml
