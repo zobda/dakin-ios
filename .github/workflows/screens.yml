@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   screens:
-    runs-on: macos-15-intel
+    runs-on: macos-15  # arm64: Homebrew (for idb) no longer supports Intel
     timeout-minutes: 60
     env:
       GH_TOKEN: ${{ github.token }}
