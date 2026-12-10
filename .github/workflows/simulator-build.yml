@@ -10,6 +10,9 @@ concurrency:
   group: simulator-build-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: write
+
 jobs:
   build:
     # Intel runner: the arm64 macOS pool was too busy to pick up jobs.
@@ -41,6 +44,19 @@ jobs:
         run: |
           cd build/Build/Products/Debug-iphonesimulator
           ditto -c -k --sequesterRsrc --keepParent Session.app "$GITHUB_WORKSPACE/simulator-app.zip"
+
+      # Artifacts are zipped again on download, which hides the .app from
+      # Appetize, so the ready zip is also published as a release file.
+      - name: Publish to the simulator-latest release
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NOTES="Latest iOS Simulator build from ${GITHUB_REF_NAME} at ${GITHUB_SHA::7}. Upload simulator-app.zip to Appetize."
+          gh release view simulator-latest >/dev/null 2>&1 \
+            || gh release create simulator-latest --prerelease --title "Simulator build" --notes "$NOTES" --target "$GITHUB_SHA"
+          gh release upload simulator-latest simulator-app.zip --clobber
+          gh release edit simulator-latest --notes "$NOTES"
 
       - uses: actions/upload-artifact@v4
         with:
