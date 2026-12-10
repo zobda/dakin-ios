@@ -173,11 +173,12 @@ public final class HomeVC: BaseVC, LibSessionRespondingViewController, UITableVi
         button.contentMode = .center
         button.adjustsImageWhenHighlighted = false
         button.themeTintColor = .menuButton_icon
-        button.setThemeBackgroundColor(.menuButton_background, for: .normal)
-        button.setThemeBackgroundColor(
-            .highlighted(.menuButton_background, alwaysDarken: true),
-            for: .highlighted
+        // Dakin: the + button shows the mint gradient
+        let gradient = DakinGradientView(
+            frame: CGRect(x: 0, y: 0, width: HomeVC.newConversationButtonSize, height: HomeVC.newConversationButtonSize)
         )
+        gradient.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        button.insertSubview(gradient, at: 0)
         button.contentEdgeInsets = UIEdgeInsets(
             top: ((HomeVC.newConversationButtonSize - 24) / 2),
             leading: ((HomeVC.newConversationButtonSize - 24) / 2),
@@ -268,10 +269,7 @@ public final class HomeVC: BaseVC, LibSessionRespondingViewController, UITableVi
     }()
     
     private lazy var emptyStateLogoView: UIView = {
-        let sessionLogoImage: UIImageView = UIImageView(image: UIImage(named: "SessionGreen64"))
-        sessionLogoImage.contentMode = .scaleAspectFit
-        sessionLogoImage.set(.height, to: 103)
-        
+        // Dakin: the word only, no big letter above it
         let sessionTitleImage: UIImageView = UIImageView(
             image: UIImage(named: "SessionHeading")?
                 .withRenderingMode(.alwaysOriginal)
@@ -281,8 +279,6 @@ public final class HomeVC: BaseVC, LibSessionRespondingViewController, UITableVi
         sessionTitleImage.set(.height, to: 22)
         
         let result = UIStackView(arrangedSubviews: [
-            sessionLogoImage,
-            UIView.vSpacer(Values.smallSpacing + Values.verySmallSpacing),
             sessionTitleImage,
             UIView.vSpacer(Values.verySmallSpacing)
         ])

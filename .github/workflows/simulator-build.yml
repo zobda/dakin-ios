@@ -47,7 +47,7 @@ jobs:
               grep -E 'error:' build.log | sort -u | head -40 | sed 's/^/::error::/'
               exit 1
             }
-          test -d build/Build/Products/Debug-iphonesimulator/Session.app
+          test -d build/Build/Products/Debug-iphonesimulator/Dakin.app
 
       # Without its entitlements the app cannot open its App Group
       # container and closes at launch, so check they were embedded.
@@ -55,10 +55,10 @@ jobs:
       # section rather than in the signature, so look in both places.
       - name: Check the app group entitlement
         run: |
-          APP=build/Build/Products/Debug-iphonesimulator/Session.app
+          APP=build/Build/Products/Debug-iphonesimulator/Dakin.app
           echo "::notice::$(codesign -dv "$APP" 2>&1 | grep -E 'Signature|TeamIdentifier' | tr '\n' ' ')"
-          echo "::notice::sections: $(otool -l "$APP/Session" | grep -c __entitlements) entitlements section(s)"
-          if grep -aq 'com.apple.security.application-groups' "$APP/Session" \
+          echo "::notice::sections: $(otool -l "$APP/Dakin" | grep -c __entitlements) entitlements section(s)"
+          if grep -aq 'com.apple.security.application-groups' "$APP/Dakin" \
             || codesign -d --entitlements - --xml "$APP" 2>/dev/null | grep -q 'com.apple.security.application-groups'; then
             echo "::notice::App Group entitlement found"
           else
@@ -70,7 +70,7 @@ jobs:
       - name: Package the app
         run: |
           cd build/Build/Products/Debug-iphonesimulator
-          ditto -c -k --sequesterRsrc --keepParent Session.app "$GITHUB_WORKSPACE/simulator-app.zip"
+          ditto -c -k --sequesterRsrc --keepParent Dakin.app "$GITHUB_WORKSPACE/simulator-app.zip"
 
       # Artifacts are zipped again on download, which hides the .app from
       # Appetize, so the ready zip is also published as a release file.

@@ -88,6 +88,7 @@ public final class SessionButton: UIButton {
                     for: .normal
                 )
                 setThemeBackgroundColor(nil, for: .highlighted)
+                dakinGradient.isHidden = true
                 
                 themeBorderColor = {
                     switch style {
@@ -101,6 +102,19 @@ public final class SessionButton: UIButton {
             // If we enable the button they just re-apply the existing style
             setup(style: style)
         }
+    }
+    
+    // Dakin: filled buttons show the mint gradient behind their title
+    private lazy var dakinGradient: DakinGradientView = {
+        let result = DakinGradientView(frame: bounds)
+        result.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        insertSubview(result, at: 0)
+        return result
+    }()
+    
+    public override func layoutSubviews() {
+        super.layoutSubviews()
+        sendSubviewToBack(dakinGradient)
     }
     
     // MARK: - Initialization
@@ -210,5 +224,6 @@ public final class SessionButton: UIButton {
                 case .filled, .borderless, .destructiveBorderless: return nil
             }
         }()
+        dakinGradient.isHidden = (style != .filled)
     }
 }

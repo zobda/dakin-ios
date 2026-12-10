@@ -1,5 +1,6 @@
-// Renders the Dakin wordmark, the D mark and the app icon into the asset
+// Renders the approved Dakin wordmark, its D and the app icon into the asset
 // catalogue, keeping Session's asset names so no code has to change.
+// The wordmark SVG is AHMED's approved drawing, used exactly as given.
 // Run from the repository root: node Scripts/dakin/brand.js
 // Needs Playwright with Chromium.
 
@@ -8,115 +9,61 @@ const path = require("path");
 const { chromium } = require("playwright");
 
 const ASSETS = "Session/Meta/Images.xcassets";
-const MINT = ["#5CF2C2", "#0EA37A"]; // brand gradient: mint to deeper green
-const ICON_INK = "#FFFFFF"; // white D on the mint gradient: no black
 
-// Letters are 100 units high with 24-unit strokes. A horizontal gap through
-// every letter gives the broken-letter look.
-const GAP = { y: 46, h: 8 };
-const LETTERS = {
-  D: { w: 130, d: "M0 0H80A50 50 0 0 1 80 100H0Z M24 24V76H80A26 26 0 0 0 80 24Z" },
-  A: { w: 140, d: "M0 100L55 0H85L140 100H113L70 22L27 100Z" },
-  K: { w: 125, d: "M0 0H24V100H0Z M24 42L92 0H125L24 76Z M56 52L125 100H92L40 64Z" },
-  I: { w: 24, d: "M0 0H24V100H0Z" },
-  N: { w: 130, d: "M0 0H24V100H0Z M106 0H130V100H106Z M0 0H30L130 100H100Z" },
-};
-const SPACING = 30;
+// Approved wordmark, 282x40, verbatim (only sized to fill its box).
+const WORDMARK = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 282 40" width="100%" height="100%"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="282" y2="0"><stop offset="0" stop-color="#5CF2C2"/><stop offset="1" stop-color="#0EA37A"/></linearGradient></defs><g fill="url(#g)"><rect x="0" y="0" width="7" height="40"/><rect x="144" y="0" width="7" height="40"/><rect x="206" y="0" width="7" height="40"/><rect x="230" y="0" width="7" height="40"/><rect x="275" y="0" width="7" height="40"/><polygon points="230,0 239,0 270,40 261,40"/></g><g fill="none" stroke="url(#g)" stroke-width="7" stroke-miterlimit="10"><path d="M13 3.5 H34 A16.5 16.5 0 0 1 34 36.5 H13"/><path d="M66 40 L94 5 L105.5 19.4"/><path d="M110.5 25.6 L122 40"/><path d="M187 2 L149 22"/><path d="M168 25 L187 38"/></g></svg>`;
 
-function word(text) {
-  let x = 0;
-  const parts = [];
-  for (const ch of text) {
-    const l = LETTERS[ch];
-    parts.push(`<path transform="translate(${x} 0)" d="${l.d}" fill-rule="evenodd"/>`);
-    x += l.w + SPACING;
-  }
-  return { width: x - SPACING, paths: parts.join("") };
-}
+// The D from the same drawing (bar plus arc, 54x40) with the same mint gradient.
+const D_MARK = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54 40" width="100%" height="100%"><defs><linearGradient id="d" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="54" y2="0"><stop offset="0" stop-color="#5CF2C2"/><stop offset="1" stop-color="#0EA37A"/></linearGradient></defs><rect x="0" y="0" width="7" height="40" fill="url(#d)"/><path d="M13 3.5 H34 A16.5 16.5 0 0 1 34 36.5 H13" fill="none" stroke="url(#d)" stroke-width="7" stroke-miterlimit="10"/></svg>`;
 
-function gradient(id, stops, x2 = "1", y2 = "0") {
-  const s = stops
-    .map((c, i) => `<stop offset="${i / (stops.length - 1)}" stop-color="${c}"/>`)
-    .join("");
-  return `<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}">${s}</linearGradient>`;
-}
-
-// The letters, cut by the gap, used as a mask over one fill so a gradient
-// runs across the whole word rather than restarting in each letter.
-function markSvg(text, w, h, fill, defs = "", background = "") {
-  const { width, paths } = word(text);
-  const scale = Math.min(w / width, h / 100);
-  const ox = (w - width * scale) / 2;
-  const oy = (h - 100 * scale) / 2;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
-  <defs>${defs}
-    <mask id="shape" maskUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}">
-      <g transform="translate(${ox} ${oy}) scale(${scale})">
-        <g fill="#fff">${paths}</g>
-        <rect y="${GAP.y}" width="${width}" height="${GAP.h}" fill="#000"/>
-      </g>
-    </mask>
-  </defs>${background}
-  <rect width="${w}" height="${h}" fill="${fill}" mask="url(#shape)"/>
-</svg>`;
-}
-
-async function render(page, svg, w, h, file, transparent) {
+async function render(page, svg, w, h, file, { background = "transparent", inset = 0 } = {}) {
   await page.setViewportSize({ width: w, height: h });
   await page.setContent(
-    `<html><body style="margin:0;background:${transparent ? "transparent" : "#fff"}">${svg}</body></html>`,
+    `<html><body style="margin:0;width:${w}px;height:${h}px;background:${background};display:flex;align-items:center;justify-content:center"><div style="width:${w - 2 * inset}px;height:${h - 2 * inset}px">${svg}</div></body></html>`,
   );
-  await page.screenshot({ path: file, omitBackground: transparent, clip: { x: 0, y: 0, width: w, height: h } });
+  await page.screenshot({
+    path: file,
+    omitBackground: background === "transparent",
+    clip: { x: 0, y: 0, width: w, height: h },
+  });
   console.log("wrote", file);
+}
+
+// Renders one image set at @1x, @2x and @3x and rewrites its Contents.json.
+async function imageSet(page, svg, dir, base, w, h) {
+  for (const f of fs.readdirSync(dir)) if (f !== "Contents.json") fs.unlinkSync(path.join(dir, f));
+  const names = [1, 2, 3].map((s) => (s === 1 ? `${base}.png` : `${base}@${s}x.png`));
+  for (const [i, name] of names.entries()) {
+    const s = i + 1;
+    await render(page, svg, w * s, h * s, path.join(dir, name));
+  }
+  const images = names.map((filename, i) => ({ filename, idiom: "universal", scale: `${i + 1}x` }));
+  fs.writeFileSync(
+    path.join(dir, "Contents.json"),
+    JSON.stringify({ images, info: { author: "xcode", version: 1 } }, null, 2) + "\n",
+  );
 }
 
 (async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage();
-  const mint = gradient("mint", MINT);
 
-  // Top-bar wordmark: same 222x30 box as Session's heading.
-  const heading = path.join(ASSETS, "Session/SessionHeading.imageset");
-  for (const f of fs.readdirSync(heading)) if (f !== "Contents.json") fs.unlinkSync(path.join(heading, f));
-  for (const s of [1, 2, 3]) {
-    const name = s === 1 ? "heading.png" : `heading@${s}x.png`;
-    await render(page, markSvg("DAKIN", 222 * s, 30 * s, "url(#mint)", mint), 222 * s, 30 * s, path.join(heading, name), true);
-  }
-  fs.writeFileSync(
-    path.join(heading, "Contents.json"),
-    JSON.stringify(
-      {
-        images: [1, 2, 3].map((s) => ({
-          filename: s === 1 ? "heading.png" : `heading@${s}x.png`,
-          idiom: "universal",
-          scale: `${s}x`,
-        })),
-        info: { author: "xcode", version: 1 },
-      },
-      null,
-      2,
-    ) + "\n",
-  );
+  // Wordmark at the drawing's own proportions (282:40), 22pt high in the app.
+  await imageSet(page, WORDMARK, path.join(ASSETS, "Session/SessionHeading.imageset"), "heading", 155, 22);
 
-  // The D mark replaces Session's logo glyph at its original sizes.
+  // The D replaces Session's logo glyph, at the D's own proportions (54:40).
   for (const [set, w, h] of [
-    ["SessionGreen64", 57, 64],
-    ["SessionGreen32", 29, 32],
+    ["SessionGreen64", 86, 64],
+    ["SessionGreen32", 43, 32],
   ]) {
-    for (const s of [1, 2, 3]) {
-      const name = s === 1 ? `${set}.png` : `${set}@${s}x.png`;
-      const dir = path.join(ASSETS, `Session/${set}.imageset`);
-      await render(page, markSvg("D", w * s, h * s, "url(#mint)", mint), w * s, h * s, path.join(dir, name), true);
-    }
+    await imageSet(page, D_MARK, path.join(ASSETS, `Session/${set}.imageset`), set, w, h);
   }
 
-  // App icon: white D on the mint gradient, no transparency.
-  const bg = `<rect width="1024" height="1024" fill="url(#bg)"/>`;
-  const icon = markSvg("D", 1024, 1024, ICON_INK, gradient("bg", MINT, "1", "1"), bg)
-    // Keep the D at about half the icon.
-    .replace(/scale\(([\d.]+)\)/, () => "scale(5.2)")
-    .replace(/translate\(([-\d.]+) ([-\d.]+)\)/, () => `translate(${(1024 - 130 * 5.2) / 2} ${(1024 - 100 * 5.2) / 2})`);
-  await render(page, icon, 1024, 1024, path.join(ASSETS, "AppIcons/AppIcon.appiconset/Icon-1024.png"), false);
+  // App icon: white background, mint D in the middle. Xcode makes every size from it.
+  await render(page, D_MARK, 1024, 1024, path.join(ASSETS, "AppIcons/AppIcon.appiconset/Icon-1024.png"), {
+    background: "#FFFFFF",
+    inset: 262,
+  });
 
   await browser.close();
 })();

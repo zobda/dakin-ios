@@ -126,6 +126,8 @@ struct SessionButtonStyle: ButtonStyle {
                         style.themeTitleColor
                 )
             )
+            // Dakin: filled buttons use the mint gradient
+            .background(style == .filled && !configuration.isPressed ? DakinGradient.swiftUI : nil)
             .backgroundColor(
                 themeColor: (
                     configuration.isPressed ?

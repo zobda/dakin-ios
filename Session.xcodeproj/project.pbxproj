@@ -312,6 +312,9 @@
 		B8BB82A5238F627000BA5194 /* HomeVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8BB82A4238F627000BA5194 /* HomeVC.swift */; };
 		B8C2B2C82563685C00551B4D /* CircleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8C2B2C72563685C00551B4D /* CircleView.swift */; };
 		B8CCF6352396005F0091D419 /* SpaceMono-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B8CCF6342396005F0091D419 /* SpaceMono-Regular.ttf */; };
+		DA0000000000000000000008 /* IBMPlexSansArabic-OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = DA0000000000000000000007 /* IBMPlexSansArabic-OFL.txt */; };
+		DA0000000000000000000004 /* IBMPlexSansArabic-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = DA0000000000000000000003 /* IBMPlexSansArabic-Bold.ttf */; };
+		DA0000000000000000000002 /* IBMPlexSansArabic-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = DA0000000000000000000001 /* IBMPlexSansArabic-Medium.ttf */; };
 		B8CCF63F23975CFB0091D419 /* JoinOpenGroupVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8CCF63E23975CFB0091D419 /* JoinOpenGroupVC.swift */; };
 		B8D07405265C683300F77E07 /* ElegantIcons.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B8D07404265C683300F77E07 /* ElegantIcons.ttf */; };
 		B8D07406265C683A00F77E07 /* ElegantIcons.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B8D07404265C683300F77E07 /* ElegantIcons.ttf */; };
@@ -684,6 +687,7 @@
 		FD37E9C328A1C6F3003AE748 /* ThemeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD37E9C228A1C6F3003AE748 /* ThemeManager.swift */; };
 		FD37E9C628A1D4EC003AE748 /* Theme+ClassicDark.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD37E9C528A1D4EC003AE748 /* Theme+ClassicDark.swift */; };
 		FD37E9C828A1D73F003AE748 /* Theme+Colors.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD37E9C728A1D73F003AE748 /* Theme+Colors.swift */; };
+		DA0000000000000000000006 /* DakinGradient.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA0000000000000000000005 /* DakinGradient.swift */; };
 		FD37E9CA28A1E4BD003AE748 /* Theme+ClassicLight.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD37E9C928A1E4BD003AE748 /* Theme+ClassicLight.swift */; };
 		FD37E9CF28A1EB1B003AE748 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD37E9CE28A1EB1B003AE748 /* Theme.swift */; };
 		FD37E9D128A1F2EB003AE748 /* ThemeSelectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD37E9D028A1F2EB003AE748 /* ThemeSelectionView.swift */; };
@@ -2128,6 +2132,9 @@
 		B8BB82BD2394D4CE00BA5194 /* Fonts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Fonts.swift; sourceTree = "<group>"; };
 		B8C2B2C72563685C00551B4D /* CircleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CircleView.swift; sourceTree = "<group>"; };
 		B8CCF6342396005F0091D419 /* SpaceMono-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SpaceMono-Regular.ttf"; sourceTree = "<group>"; };
+		DA0000000000000000000007 /* IBMPlexSansArabic-OFL.txt */ = {isa = PBXFileReference; lastKnownFileType = file; path = "IBMPlexSansArabic-OFL.txt"; sourceTree = "<group>"; };
+		DA0000000000000000000003 /* IBMPlexSansArabic-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "IBMPlexSansArabic-Bold.ttf"; sourceTree = "<group>"; };
+		DA0000000000000000000001 /* IBMPlexSansArabic-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "IBMPlexSansArabic-Medium.ttf"; sourceTree = "<group>"; };
 		B8CCF638239721E20091D419 /* TabBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabBar.swift; sourceTree = "<group>"; };
 		B8CCF63E23975CFB0091D419 /* JoinOpenGroupVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JoinOpenGroupVC.swift; sourceTree = "<group>"; };
 		B8D07404265C683300F77E07 /* ElegantIcons.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = ElegantIcons.ttf; sourceTree = "<group>"; };
@@ -2248,7 +2255,7 @@
 		C7A11E0F2F8A40D100A1B2C3 /* ConfigTtlExtensionThrottle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfigTtlExtensionThrottle.swift; sourceTree = "<group>"; };
 		D2179CFB16BB0B3A0006F3AB /* CoreTelephony.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreTelephony.framework; path = System/Library/Frameworks/CoreTelephony.framework; sourceTree = SDKROOT; };
 		D2179CFD16BB0B480006F3AB /* SystemConfiguration.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SystemConfiguration.framework; path = System/Library/Frameworks/SystemConfiguration.framework; sourceTree = SDKROOT; };
-		D221A089169C9E5E00537ABF /* Session.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Session.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D221A089169C9E5E00537ABF /* Dakin.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Dakin.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D221A08D169C9E5E00537ABF /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
 		D221A08F169C9E5E00537ABF /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
 		D221A091169C9E5E00537ABF /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
@@ -2460,6 +2467,7 @@
 		FD37E9C228A1C6F3003AE748 /* ThemeManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeManager.swift; sourceTree = "<group>"; };
 		FD37E9C528A1D4EC003AE748 /* Theme+ClassicDark.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Theme+ClassicDark.swift"; sourceTree = "<group>"; };
 		FD37E9C728A1D73F003AE748 /* Theme+Colors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Theme+Colors.swift"; sourceTree = "<group>"; };
+		DA0000000000000000000005 /* DakinGradient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DakinGradient.swift; sourceTree = "<group>"; };
 		FD37E9C928A1E4BD003AE748 /* Theme+ClassicLight.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Theme+ClassicLight.swift"; sourceTree = "<group>"; };
 		FD37E9CE28A1EB1B003AE748 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		FD37E9D028A1F2EB003AE748 /* ThemeSelectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeSelectionView.swift; sourceTree = "<group>"; };
@@ -3334,6 +3342,9 @@
 			children = (
 				B8D07404265C683300F77E07 /* ElegantIcons.ttf */,
 				B8CCF6342396005F0091D419 /* SpaceMono-Regular.ttf */,
+				DA0000000000000000000007 /* IBMPlexSansArabic-OFL.txt */,
+				DA0000000000000000000003 /* IBMPlexSansArabic-Bold.ttf */,
+				DA0000000000000000000001 /* IBMPlexSansArabic-Medium.ttf */,
 				C34C8F7323A7830A00D82669 /* SpaceMono-Bold.ttf */,
 			);
 			path = Fonts;
@@ -4610,7 +4621,7 @@
 		D221A08A169C9E5E00537ABF /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				D221A089169C9E5E00537ABF /* Session.app */,
+				D221A089169C9E5E00537ABF /* Dakin.app */,
 				453518681FC635DD00210559 /* SessionShareExtension.appex */,
 				7BC01A3B241F40AB00BC7C55 /* SessionNotificationServiceExtension.appex */,
 				C3C2A59F255385C100C340D1 /* SessionNetworkingKit.framework */,
@@ -5001,6 +5012,7 @@
 			children = (
 				FD37E9CE28A1EB1B003AE748 /* Theme.swift */,
 				FD37E9C728A1D73F003AE748 /* Theme+Colors.swift */,
+				DA0000000000000000000005 /* DakinGradient.swift */,
 				FD37E9C528A1D4EC003AE748 /* Theme+ClassicDark.swift */,
 				FD37E9C928A1E4BD003AE748 /* Theme+ClassicLight.swift */,
 				FD37E9D228A1FCDB003AE748 /* Theme+OceanDark.swift */,
@@ -6587,7 +6599,7 @@
 				FD5973042F74E39E00DB345A /* GRDB-dynamic */,
 			);
 			productName = RedPhone;
-			productReference = D221A089169C9E5E00537ABF /* Session.app */;
+			productReference = D221A089169C9E5E00537ABF /* Dakin.app */;
 			productType = "com.apple.product-type.application";
 		};
 		FD71160828D00BAE00B47552 /* SessionTests */ = {
@@ -7036,6 +7048,9 @@
 				94AAB1602E24C97400A6FA18 /* AnimatedProfileCTA.webp in Resources */,
 				9473386E2BDF5F3E00B9E169 /* InfoPlist.xcstrings in Resources */,
 				B8CCF6352396005F0091D419 /* SpaceMono-Regular.ttf in Resources */,
+				DA0000000000000000000008 /* IBMPlexSansArabic-OFL.txt in Resources */,
+				DA0000000000000000000004 /* IBMPlexSansArabic-Bold.ttf in Resources */,
+				DA0000000000000000000002 /* IBMPlexSansArabic-Medium.ttf in Resources */,
 				45B74A872044AAB600CD42F8 /* complete-quiet.aifc in Resources */,
 				45B74A772044AAB600CD42F8 /* hello.aifc in Resources */,
 				45B74A7C2044AAB600CD42F8 /* hello-quiet.aifc in Resources */,
@@ -7452,6 +7467,7 @@
 				94CD962E2E1B85920097754D /* InputTextView.swift in Sources */,
 				7BA1E0E82A8087DB00123D0D /* SwiftUI+Utilities.swift in Sources */,
 				FD37E9C828A1D73F003AE748 /* Theme+Colors.swift in Sources */,
+				DA0000000000000000000006 /* DakinGradient.swift in Sources */,
 				942256982C23F8DD00C0FDBF /* SessionTextField.swift in Sources */,
 				9422EE2B2B8C3A97004C740D /* String+Utilities.swift in Sources */,
 				FD1F3CFC2ED7F37600E536D5 /* StringProviders.swift in Sources */,
@@ -9927,7 +9943,8 @@
 				LLVM_LTO = NO;
 				OTHER_SWIFT_FLAGS = "$(inherited)";
 				PRODUCT_BUNDLE_IDENTIFIER = "com.loki-project.loki-messenger";
-				PRODUCT_NAME = Session;
+				PRODUCT_MODULE_NAME = Session;
+				PRODUCT_NAME = Dakin;
 				PROVISIONING_PROFILE = "";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				RUN_CLANG_STATIC_ANALYZER = YES;
@@ -9971,7 +9988,8 @@
 				);
 				LLVM_LTO = NO;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.loki-project.loki-messenger";
-				PRODUCT_NAME = Session;
+				PRODUCT_MODULE_NAME = Session;
+				PRODUCT_NAME = Dakin;
 				PROVISIONING_PROFILE = "";
 				RUN_CLANG_STATIC_ANALYZER = YES;
 				SDKROOT = iphoneos;
@@ -10033,7 +10051,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Session.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Session";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Dakin.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Dakin";
 			};
 			name = Debug;
 		};
@@ -10089,7 +10107,7 @@
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Session.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Session";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Dakin.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Dakin";
 				VALIDATE_PRODUCT = YES;
 			};
 			name = App_Store_Release;
@@ -10237,7 +10255,7 @@
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Session.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Session";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Dakin.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Dakin";
 			};
 			name = Debug;
 		};
@@ -10277,7 +10295,7 @@
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Session.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Session";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Dakin.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Dakin";
 			};
 			name = Debug_Compile_LibSession;
 		};
@@ -10343,7 +10361,7 @@
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Session.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Session";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Dakin.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Dakin";
 				VALIDATE_PRODUCT = YES;
 			};
 			name = App_Store_Release;
@@ -10410,7 +10428,7 @@
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Session.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Session";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Dakin.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Dakin";
 				VALIDATE_PRODUCT = YES;
 			};
 			name = App_Store_Release_Compile_LibSession;
@@ -10627,7 +10645,8 @@
 				LLVM_LTO = NO;
 				OTHER_SWIFT_FLAGS = "$(inherited)";
 				PRODUCT_BUNDLE_IDENTIFIER = "com.loki-project.loki-messenger";
-				PRODUCT_NAME = Session;
+				PRODUCT_MODULE_NAME = Session;
+				PRODUCT_NAME = Dakin;
 				PROVISIONING_PROFILE = "";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				RUN_CLANG_STATIC_ANALYZER = YES;
@@ -11018,7 +11037,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Session.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Session";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Dakin.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Dakin";
 			};
 			name = Debug_Compile_LibSession;
 		};
@@ -11197,7 +11216,8 @@
 				);
 				LLVM_LTO = NO;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.loki-project.loki-messenger";
-				PRODUCT_NAME = Session;
+				PRODUCT_MODULE_NAME = Session;
+				PRODUCT_NAME = Dakin;
 				PROVISIONING_PROFILE = "";
 				RUN_CLANG_STATIC_ANALYZER = YES;
 				SDKROOT = iphoneos;
@@ -11778,7 +11798,7 @@
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Session.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Session";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Dakin.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Dakin";
 				VALIDATE_PRODUCT = YES;
 			};
 			name = App_Store_Release_Compile_LibSession;
