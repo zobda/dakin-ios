@@ -102,7 +102,7 @@ open class SessionHostingViewController<Content>: UIHostingController<ModifiedCo
     public func setUpNavBarSessionHeading() {
         let headingImageView = UIImageView(
             image: UIImage(named: "SessionHeading")?
-                .withRenderingMode(.alwaysTemplate)
+                .withRenderingMode(.alwaysOriginal)
         )
         headingImageView.themeTintColor = .textPrimary
         headingImageView.contentMode = .scaleAspectFit

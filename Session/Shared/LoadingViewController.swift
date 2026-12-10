@@ -37,7 +37,7 @@ public class LoadingViewController: UIViewController {
         result.clipsToBounds = true
         result.progress = 0
         result.themeTintColor = .explicitPrimary(.green)
-        result.themeProgressTintColorForced = .theme(.classicDark, color: .textPrimary, alpha: 0.1)
+        result.themeProgressTintColorForced = .theme(.classicLight, color: .textPrimary, alpha: 0.1)
         result.layer.cornerRadius = 6
 
         return result
@@ -47,7 +47,7 @@ public class LoadingViewController: UIViewController {
         let result: UILabel = UILabel()
         result.font = UIFont.systemFont(ofSize: Values.mediumFontSize)
         result.text = "databaseOptimizing".localized()
-        result.themeTextColorForced = .theme(.classicDark, color: .textPrimary)
+        result.themeTextColorForced = .theme(.classicLight, color: .textPrimary)
         result.textAlignment = .center
         result.numberOfLines = 0
         result.lineBreakMode = .byWordWrapping
@@ -59,7 +59,7 @@ public class LoadingViewController: UIViewController {
         let result: UILabel = UILabel()
         result.font = UIFont.systemFont(ofSize: Values.verySmallFontSize)
         result.text = "waitFewMinutes".localized()
-        result.themeTextColorForced = .theme(.classicDark, color: .textPrimary)
+        result.themeTextColorForced = .theme(.classicLight, color: .textPrimary)
         result.textAlignment = .center
         result.numberOfLines = 0
         result.lineBreakMode = .byWordWrapping
@@ -83,7 +83,7 @@ public class LoadingViewController: UIViewController {
     override public func loadView() {
         self.view = UIView()
         
-        self.view.themeBackgroundColorForced = .theme(.classicDark, color: .backgroundPrimary)
+        self.view.themeBackgroundColorForced = .theme(.classicLight, color: .backgroundPrimary)
 
         self.view.addSubview(self.logoView)
         self.view.addSubview(self.labelStack)

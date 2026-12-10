@@ -156,7 +156,7 @@ class AppearanceViewModel: SessionTableViewModel, NavigatableStateHolder, Observ
             return [
                 SectionModel(
                     model: .themes,
-                    elements: Theme.allCases.map { theme in
+                    elements: [Theme.classicLight, .classicDark].map { theme in  // Dakin: light and dark only
                         SessionCell.Info(
                             id: .theme(theme.rawValue),
                             leadingAccessory: .custom(
@@ -185,26 +185,6 @@ class AppearanceViewModel: SessionTableViewModel, NavigatableStateHolder, Observ
                                 info: ThemeMessagePreviewView.Info()
                             ),
                             isEnabled: false
-                        )
-                    ]
-                ),
-                SectionModel(
-                    model: .primaryColorSelection,
-                    elements: [
-                        SessionCell.Info(
-                            id: .primaryColorSelectionView,
-                            leadingAccessory: .custom(
-                                info: PrimaryColorSelectionView.Info(
-                                    primaryColor: state.primaryColor,
-                                    onChange: { color in
-                                        ThemeManager.updateThemeState(primaryColor: color)
-                                    }
-                                )
-                            ),
-                            styling: SessionCell.StyleInfo(
-                                customPadding: .none,
-                                backgroundStyle: .noBackground
-                            )
                         )
                     ]
                 ),

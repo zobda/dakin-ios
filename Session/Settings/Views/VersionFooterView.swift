@@ -5,7 +5,6 @@ import SessionUIKit
 
 struct VersionFooterView: View {
     private static let footerHeight: CGFloat = 75
-    private static let logoHeight: CGFloat = 24
     
     let numVersionTapsRequired: Int
     let logoTapCallback: () -> Void
@@ -49,16 +48,12 @@ struct VersionFooterView: View {
     
     var body: some View {
         VStack(spacing: Values.mediumSpacing) {
-            Image("token_logo")
-                .renderingMode(.template)
-                .resizable()
-                .aspectRatio(contentMode: .fit)
-                .frame(height: Self.logoHeight)
+            // Dakin is built on Session; GPLv3 asks that this credit stays visible.
+            Text("Based on Session by the Session Technology Foundation · GPLv3")  // stringlint:ignore
+                .font(.Body.extraSmallRegular)
                 .foregroundColor(themeColor: .textSecondary)
-                .offset(x: -2)
-                .onTapGesture {
-                    logoTapCallback()
-                }
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
             
             Text(versionText)
                 .font(.Body.extraSmallRegular)

@@ -93,7 +93,7 @@ public class ScreenLockWindow {
         result.isHidden = false
         result.windowLevel = .background
         result.isOpaque = true
-        result.themeBackgroundColorForced = .theme(.classicDark, color: .backgroundPrimary)
+        result.themeBackgroundColorForced = .theme(.classicLight, color: .backgroundPrimary)
         result.rootViewController = self.viewController
         
         return result

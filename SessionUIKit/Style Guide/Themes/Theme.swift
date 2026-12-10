@@ -6,7 +6,7 @@ import SwiftUI
 // MARK: - Theme
 
 public enum Theme: Int, Sendable, CaseIterable, Codable {
-    public static var defaultTheme: Theme = .classicDark
+    public static var defaultTheme: Theme = .classicLight  // Dakin: light is the default
     
     case classicDark
     case classicLight

@@ -60,7 +60,7 @@ open class ScreenLockViewController: UIViewController {
     open override func loadView() {
         super.loadView()
         
-        view.themeBackgroundColorForced = .theme(.classicDark, color: .black)  // Need to match the Launch screen
+        view.themeBackgroundColorForced = .theme(.classicLight, color: .white)  // Need to match the Launch screen
 
         view.addSubview(logoView)
         logoView.center(in: view)

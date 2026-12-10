@@ -91,7 +91,7 @@ public class BaseVC: UIViewController {
     internal func setUpNavBarSessionHeading(sessionProUIManager: SessionProUIManagerType) {
         let headingImageView = UIImageView(
             image: UIImage(named: "SessionHeading")?
-                .withRenderingMode(.alwaysTemplate)
+                .withRenderingMode(.alwaysOriginal)
         )
         headingImageView.themeTintColor = .textPrimary
         headingImageView.contentMode = .scaleAspectFit

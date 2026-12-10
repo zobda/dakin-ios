@@ -274,7 +274,7 @@ public final class HomeVC: BaseVC, LibSessionRespondingViewController, UITableVi
         
         let sessionTitleImage: UIImageView = UIImageView(
             image: UIImage(named: "SessionHeading")?
-                .withRenderingMode(.alwaysTemplate)
+                .withRenderingMode(.alwaysOriginal)
         )
         sessionTitleImage.themeTintColor = .textPrimary
         sessionTitleImage.contentMode = .scaleAspectFit
