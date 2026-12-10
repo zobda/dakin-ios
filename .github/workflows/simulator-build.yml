@@ -12,7 +12,8 @@ concurrency:
 
 jobs:
   build:
-    runs-on: macos-26
+    # Intel runner: the arm64 macOS pool was too busy to pick up jobs.
+    runs-on: macos-15-intel
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
