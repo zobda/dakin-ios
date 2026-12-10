@@ -24,8 +24,10 @@ CATALOGUES = [
 LANGUAGES = {"en", "ar"}
 NAME = re.compile(r"\bSession\b(?! (?:Technology|Foundation|Network|Token))")
 
-# Dakin's own wording.
+# Dakin's own wording: one light and one dark theme, and the app name.
 OVERRIDES = {
+    "appearanceThemesClassicLight": {"en": "Light", "ar": "فاتح"},
+    "appearanceThemesClassicDark": {"en": "Dark", "ar": "داكن"},
     "CFBundleDisplayName": {"en": "Dakin", "ar": "Dakin"},
     "CFBundleName": {"en": "Dakin", "ar": "Dakin"},
 }
