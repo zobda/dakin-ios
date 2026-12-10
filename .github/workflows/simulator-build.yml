@@ -1,0 +1,55 @@
+# Builds an unsigned iOS Simulator .app on GitHub's macOS runners,
+# so the app can be built and tried without a local Mac.
+name: Simulator build
+
+on:
+  push:
+  workflow_dispatch:
+
+concurrency:
+  group: simulator-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select the newest Xcode 26
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE/Contents/Developer"
+          xcodebuild -version
+
+      - name: Build for the iOS Simulator
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project Session.xcodeproj \
+            -scheme Session \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            | tee build.log | grep -E '^(error|warning: unable)|error:|BUILD (SUCCEEDED|FAILED)' || true
+          test -d build/Build/Products/Debug-iphonesimulator/Session.app
+
+      - name: Package the app
+        run: |
+          cd build/Build/Products/Debug-iphonesimulator
+          ditto -c -k --sequesterRsrc --keepParent Session.app "$GITHUB_WORKSPACE/simulator-app.zip"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: simulator-app
+          path: simulator-app.zip
+          retention-days: 14
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: build-log
+          path: build.log
+          retention-days: 14
