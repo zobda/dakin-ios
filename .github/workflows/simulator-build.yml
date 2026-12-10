@@ -1,4 +1,4 @@
-# Builds an unsigned iOS Simulator .app on GitHub's macOS runners,
+# Builds an ad-hoc signed iOS Simulator .app on GitHub's macOS runners,
 # so the app can be built and tried without a local Mac.
 name: Simulator build
 
@@ -36,9 +36,19 @@ jobs:
             -configuration Debug \
             -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGN_STYLE=Manual \
+            CODE_SIGN_IDENTITY=- \
+            DEVELOPMENT_TEAM= \
+            PROVISIONING_PROFILE_SPECIFIER= \
             | tee build.log | grep -E '^(error|warning: unable)|error:|BUILD (SUCCEEDED|FAILED)' || true
           test -d build/Build/Products/Debug-iphonesimulator/Session.app
+
+      # Without its entitlements the app cannot open its App Group
+      # container and closes at launch, so check they were embedded.
+      - name: Check the app group entitlement
+        run: |
+          codesign -d --entitlements - --xml build/Build/Products/Debug-iphonesimulator/Session.app > entitlements.plist
+          grep -q 'com.apple.security.application-groups' entitlements.plist
 
       - name: Package the app
         run: |
