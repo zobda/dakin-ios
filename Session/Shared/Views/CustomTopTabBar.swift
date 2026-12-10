@@ -23,7 +23,7 @@ struct TabBarButton: View {
                 )
             if isSelected {
                 Rectangle()
-                    .foregroundColor(themeColor: .primary)
+                    .foregroundColor(themeColor: .sessionButton_text)
                     .frame(
                         maxWidth: .infinity,
                         maxHeight: 5

@@ -1,6 +1,5 @@
-// Renders the approved Dakin wordmark, its D and the app icon into the asset
+// Renders the Dakin wordmark, the app mark and the app icon into the asset
 // catalogue, keeping Session's asset names so no code has to change.
-// The wordmark SVG is AHMED's approved drawing, used exactly as given.
 // Run from the repository root: node Scripts/dakin/brand.js
 // Needs Playwright with Chromium.
 
@@ -10,20 +9,29 @@ const { chromium } = require("playwright");
 
 const ASSETS = "Session/Meta/Images.xcassets";
 
-// Approved wordmark, 282x40, verbatim (only sized to fill its box).
-const WORDMARK = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 282 40" width="100%" height="100%"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="282" y2="0"><stop offset="0" stop-color="#5CF2C2"/><stop offset="1" stop-color="#0EA37A"/></linearGradient></defs><g fill="url(#g)"><rect x="0" y="0" width="7" height="40"/><rect x="144" y="0" width="7" height="40"/><rect x="206" y="0" width="7" height="40"/><rect x="230" y="0" width="7" height="40"/><rect x="275" y="0" width="7" height="40"/><polygon points="230,0 239,0 270,40 261,40"/></g><g fill="none" stroke="url(#g)" stroke-width="7" stroke-miterlimit="10"><path d="M13 3.5 H34 A16.5 16.5 0 0 1 34 36.5 H13"/><path d="M66 40 L94 5 L105.5 19.4"/><path d="M110.5 25.6 L122 40"/><path d="M187 2 L149 22"/><path d="M168 25 L187 38"/></g></svg>`;
+// Approved wordmark, 282x40. The letter shapes are AHMED's drawing, unchanged; it is drawn
+// in flat white so the app can tint it (#E6FF00 in dark, #000000 in light).
+const WORDMARK = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 282 40" width="100%" height="100%"><g fill="#FFFFFF"><rect x="0" y="0" width="7" height="40"/><rect x="144" y="0" width="7" height="40"/><rect x="206" y="0" width="7" height="40"/><rect x="230" y="0" width="7" height="40"/><rect x="275" y="0" width="7" height="40"/><polygon points="230,0 239,0 270,40 261,40"/></g><g fill="none" stroke="#FFFFFF" stroke-width="7" stroke-miterlimit="10"><path d="M13 3.5 H34 A16.5 16.5 0 0 1 34 36.5 H13"/><path d="M66 40 L94 5 L105.5 19.4"/><path d="M110.5 25.6 L122 40"/><path d="M187 2 L149 22"/><path d="M168 25 L187 38"/></g></svg>`;
 
-// The D from the same drawing (bar plus arc, 54x40) with the same mint gradient.
-const D_MARK = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54 40" width="100%" height="100%"><defs><linearGradient id="d" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="54" y2="0"><stop offset="0" stop-color="#5CF2C2"/><stop offset="1" stop-color="#0EA37A"/></linearGradient></defs><rect x="0" y="0" width="7" height="40" fill="url(#d)"/><path d="M13 3.5 H34 A16.5 16.5 0 0 1 34 36.5 H13" fill="none" stroke="url(#d)" stroke-width="7" stroke-miterlimit="10"/></svg>`;
+// App mark: a D shaped like a chat bubble with two dots, in a 100x100 box.
+// PROVISIONAL: drawn from AHMED's description because "Dakin app icon.svg" did not arrive;
+// swap BUBBLE for the paths in his file when it does.
+const FLUO = "#E6FF00";
+const BUBBLE = (ink) =>
+  `<path d="M24 20 H50 A30 30 0 0 1 50 80 H38 L24 92 Z" fill="none" stroke="${ink}" stroke-width="9" stroke-linejoin="round"/><circle cx="42" cy="50" r="5.5" fill="${ink}"/><circle cx="59" cy="50" r="5.5" fill="${ink}"/>`;
+const mark = (ink, box = "12 12 76 84") =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}" width="100%" height="100%">${BUBBLE(ink)}</svg>`;
+const ICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%"><rect width="100" height="100" fill="${FLUO}"/><g transform="translate(50 52) scale(0.72) translate(-50 -56)">${BUBBLE("#000000")}</g></svg>`;
+const ROUNDED_ICON = ICON.replace('<rect width="100" height="100"', '<rect width="100" height="100" rx="22"');
 
-// The same D in one flat colour, for the middle of QR codes (the app tints it).
-const D_FLAT = D_MARK.replace(/url\(#d\)/g, "#FFFFFF");
+// The flat mark, white, for places Session tints (QR centre, small avatars).
+const MARK_FLAT = mark("#FFFFFF");
 
-// Session's shield (recovery password) redrawn with the D inside, in white like the original.
+// Session's shield (recovery password) redrawn with the mark inside, white like the original.
 const SHIELD = "M54 4 L102 21 V60 C102 94 81 114 54 124 C27 114 6 94 6 60 V21 Z";
-const D_INNER = `<g transform="translate(28 45) scale(0.96)"><rect x="0" y="0" width="7" height="40"/><path d="M13 3.5 H34 A16.5 16.5 0 0 1 34 36.5 H13" fill="none" stroke-width="7"/></g>`;
-const SHIELD_FILLED = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 128" width="100%" height="100%"><defs><mask id="m"><path d="${SHIELD}" fill="#fff"/><g fill="#000" stroke="#000">${D_INNER}</g></mask></defs><rect width="108" height="128" fill="#FFFFFF" mask="url(#m)"/></svg>`;
-const SHIELD_OUTLINE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 128" width="100%" height="100%"><path d="${SHIELD}" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/><g fill="#FFFFFF" stroke="#FFFFFF">${D_INNER}</g></svg>`;
+const MARK_INNER = (ink) => `<g transform="translate(54 66) scale(0.52) translate(-50 -56)">${BUBBLE(ink)}</g>`;
+const SHIELD_FILLED = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 128" width="100%" height="100%"><defs><mask id="m"><path d="${SHIELD}" fill="#fff"/>${MARK_INNER("#000")}</mask></defs><rect width="108" height="128" fill="#FFFFFF" mask="url(#m)"/></svg>`;
+const SHIELD_OUTLINE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 128" width="100%" height="100%"><path d="${SHIELD}" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>${MARK_INNER("#FFFFFF")}</svg>`;
 
 async function render(page, svg, w, h, file, { background = "transparent", inset = 0 } = {}) {
   await page.setViewportSize({ width: w, height: h });
@@ -60,29 +68,26 @@ async function imageSet(page, svg, dir, base, w, h) {
   // Wordmark at the drawing's own proportions (282:40), 22pt high in the app.
   await imageSet(page, WORDMARK, path.join(ASSETS, "Session/SessionHeading.imageset"), "heading", 155, 22);
 
-  // The D replaces Session's logo glyph, at the D's own proportions (54:40).
+  // Session's logo glyph (onboarding and nav bar) becomes the rounded app icon.
   for (const [set, w, h] of [
-    ["SessionGreen64", 86, 64],
-    ["SessionGreen32", 43, 32],
+    ["SessionGreen64", 64, 64],
+    ["SessionGreen32", 32, 32],
   ]) {
-    await imageSet(page, D_MARK, path.join(ASSETS, `Session/${set}.imageset`), set, w, h);
+    await imageSet(page, ROUNDED_ICON, path.join(ASSETS, `Session/${set}.imageset`), set, w, h);
   }
 
-  // The QR centre logo: Session draws this tinted like the code itself.
-  await imageSet(page, D_FLAT, path.join(ASSETS, "Session/SessionWhite40.imageset"), "SessionWhite40", 54, 40);
+  // The QR centre logo and small avatars: Session tints these like the text around them.
+  await imageSet(page, MARK_FLAT, path.join(ASSETS, "Session/SessionWhite40.imageset"), "SessionWhite40", 36, 40);
+  await imageSet(page, MARK_FLAT, path.join(ASSETS, "Session/SessionWhite16.imageset"), "SessionWhite16", 15, 16);
+  await imageSet(page, MARK_FLAT, path.join(ASSETS, "Session/SessionWhite24.imageset"), "SessionWhite24", 22, 24);
 
-  // Small D used as the avatar for Session's own system account.
-  await imageSet(page, D_FLAT, path.join(ASSETS, "Session/SessionWhite16.imageset"), "SessionWhite16", 22, 16);
-  await imageSet(page, D_FLAT, path.join(ASSETS, "Session/SessionWhite24.imageset"), "SessionWhite24", 32, 24);
-
-  // Shields keep Session's sizes (the PDFs are replaced by PNGs).
+  // Shields keep Session's sizes.
   await imageSet(page, SHIELD_FILLED, path.join(ASSETS, "Session/SessionShieldFilled.imageset"), "SessionShieldFilled", 108, 128);
   await imageSet(page, SHIELD_OUTLINE, path.join(ASSETS, "Session/SessionShield.imageset"), "SessionShield", 17, 20);
 
-  // App icon: white background, mint D in the middle. Xcode makes every size from it.
-  await render(page, D_MARK, 1024, 1024, path.join(ASSETS, "AppIcons/AppIcon.appiconset/Icon-1024.png"), {
-    background: "#FFFFFF",
-    inset: 262,
+  // App icon: full-bleed square; iOS rounds the corners. Xcode makes every size from it.
+  await render(page, ICON, 1024, 1024, path.join(ASSETS, "AppIcons/AppIcon.appiconset/Icon-1024.png"), {
+    background: FLUO,
   });
 
   await browser.close();

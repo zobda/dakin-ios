@@ -28,7 +28,7 @@ public extension Theme {
         
         public var color: UIColor {
             switch self {
-                case .green:  return #colorLiteral(red: 0.3607843137, green: 0.9490196078, blue: 0.7607843137, alpha: 1)         // #5CF2C2
+                case .green:  return #colorLiteral(red: 0.9019607843, green: 1, blue: 0, alpha: 1)         // #E6FF00 Dakin
                 case .blue:   return #colorLiteral(red: 0.3411764706, green: 0.7882352941, blue: 0.9803921569, alpha: 1)         // #57C9FA
                 case .yellow: return #colorLiteral(red: 0.9803921569, green: 0.8392156863, blue: 0.3411764706, alpha: 1)         // #FAD657
                 case .pink:   return #colorLiteral(red: 1, green: 0.5843137255, blue: 0.937254902, alpha: 1)         // #FF95EF
@@ -41,7 +41,7 @@ public extension Theme {
         // FIXME: Clean it when Xcode can show the color panel in "return Color(#colorLiteral())"
         public var colorSwiftUI: Color {
             switch self {
-                case .green: return Color(#colorLiteral(red: 0.3607843137, green: 0.9490196078, blue: 0.7607843137, alpha: 1))         // #5CF2C2
+                case .green: return Color(#colorLiteral(red: 0.9019607843, green: 1, blue: 0, alpha: 1))         // #E6FF00 Dakin
                 case .blue: return Color(#colorLiteral(red: 0.3411764706, green: 0.7882352941, blue: 0.9803921569, alpha: 1))          // #57C9FA
                 case .yellow: return Color(#colorLiteral(red: 0.9803921569, green: 0.8392156863, blue: 0.3411764706, alpha: 1))        // #FAD657
                 case .pink: return Color(#colorLiteral(red: 1, green: 0.5843137255, blue: 0.937254902, alpha: 1))          // #FF95EF
@@ -69,23 +69,20 @@ internal extension UIColor {
     static let pathConnecting: UIColor = #colorLiteral(red: 0.9882352941, green: 0.6941176471, blue: 0.3490196078, alpha: 1)     // #FCB159
     static let pathError: UIColor = #colorLiteral(red: 0.9176470588, green: 0.3333333333, blue: 0.2705882353, alpha: 1)          // #EA5545
     
-    static let dakinAccent: UIColor = #colorLiteral(red: 0.0549019608, green: 0.6392156863, blue: 0.4784313725, alpha: 1)      // #0EA37A
-    static let dakinInk: UIColor = #colorLiteral(red: 0.0235294118, green: 0.1529411765, blue: 0.1058823529, alpha: 1)      // #06271B
-    
     static let classicDark0: UIColor = #colorLiteral(red: 0, green: 0, blue: 0, alpha: 1)       // #000000
-    static let classicDark1: UIColor = #colorLiteral(red: 0.0862745098, green: 0.0862745098, blue: 0.0862745098, alpha: 1)       // #161616
-    static let classicDark2: UIColor = #colorLiteral(red: 0.1490196078, green: 0.1490196078, blue: 0.1490196078, alpha: 1)       // #262626
-    static let classicDark3: UIColor = #colorLiteral(red: 0.1647058824, green: 0.1647058824, blue: 0.1647058824, alpha: 1)       // #2A2A2A
+    static let classicDark1: UIColor = #colorLiteral(red: 0.0862745098, green: 0.0862745098, blue: 0.0862745098, alpha: 1)      // #161616 Dakin
+    static let classicDark2: UIColor = #colorLiteral(red: 0.1647058824, green: 0.1647058824, blue: 0.1647058824, alpha: 1)      // #2A2A2A Dakin
+    static let classicDark3: UIColor = #colorLiteral(red: 0.1490196078, green: 0.1490196078, blue: 0.1490196078, alpha: 1)      // #262626 Dakin
     static let classicDark4: UIColor = #colorLiteral(red: 0.462745098, green: 0.462745098, blue: 0.462745098, alpha: 1)       // #767676
-    static let classicDark5: UIColor = #colorLiteral(red: 0.6392156863, green: 0.6392156863, blue: 0.6392156863, alpha: 1)       // #A3A3A3
+    static let classicDark5: UIColor = #colorLiteral(red: 0.6392156863, green: 0.6392156863, blue: 0.6392156863, alpha: 1)      // #A3A3A3 Dakin
     static let classicDark6: UIColor = #colorLiteral(red: 1, green: 1, blue: 1, alpha: 1)       // #FFFFFF
     
     static let classicLight0: UIColor = #colorLiteral(red: 0, green: 0, blue: 0, alpha: 1)      // #000000
-    static let classicLight1: UIColor = #colorLiteral(red: 0.4274509804, green: 0.4274509804, blue: 0.4274509804, alpha: 1)      // #6D6D6D
+    static let classicLight1: UIColor = #colorLiteral(red: 0.4196078431, green: 0.4196078431, blue: 0.4196078431, alpha: 1)      // #6B6B6B Dakin
     static let classicLight2: UIColor = #colorLiteral(red: 0.631372549, green: 0.6352941176, blue: 0.631372549, alpha: 1)      // #A1A2A1
-    static let classicLight3: UIColor = #colorLiteral(red: 0.8745098039, green: 0.8745098039, blue: 0.8745098039, alpha: 1)      // #DFDFDF
-    static let classicLight4: UIColor = #colorLiteral(red: 0.9411764706, green: 0.9411764706, blue: 0.9411764706, alpha: 1)      // #F0F0F0
-    static let classicLight5: UIColor = #colorLiteral(red: 0.9764705882, green: 0.9764705882, blue: 0.9764705882, alpha: 1)      // #F9F9F9
+    static let classicLight3: UIColor = #colorLiteral(red: 0.8980392157, green: 0.8980392157, blue: 0.8980392157, alpha: 1)      // #E5E5E5 Dakin
+    static let classicLight4: UIColor = #colorLiteral(red: 0.9411764706, green: 0.9411764706, blue: 0.9411764706, alpha: 1)      // #F0F0F0 Dakin
+    static let classicLight5: UIColor = #colorLiteral(red: 0.9607843137, green: 0.9607843137, blue: 0.9607843137, alpha: 1)      // #F5F5F5 Dakin
     static let classicLight6: UIColor = #colorLiteral(red: 1, green: 1, blue: 1, alpha: 1)      // #FFFFFF
     
     static let oceanDark0: UIColor = #colorLiteral(red: 0, green: 0, blue: 0, alpha: 1)         // #000000
@@ -157,23 +154,20 @@ internal extension Color {
     static let pathConnecting: Color = Color(#colorLiteral(red: 0.9882352941, green: 0.6941176471, blue: 0.3490196078, alpha: 1))     // #FCB159
     static let pathError: Color = Color(#colorLiteral(red: 0.9176470588, green: 0.3333333333, blue: 0.2705882353, alpha: 1))          // #EA5545
     
-    static let dakinAccent: Color = Color(#colorLiteral(red: 0.0549019608, green: 0.6392156863, blue: 0.4784313725, alpha: 1))      // #0EA37A
-    static let dakinInk: Color = Color(#colorLiteral(red: 0.0235294118, green: 0.1529411765, blue: 0.1058823529, alpha: 1))      // #06271B
-    
     static let classicDark0: Color = Color(#colorLiteral(red: 0, green: 0, blue: 0, alpha: 1))       // #000000
-    static let classicDark1: Color = Color(#colorLiteral(red: 0.0862745098, green: 0.0862745098, blue: 0.0862745098, alpha: 1))       // #161616
-    static let classicDark2: Color = Color(#colorLiteral(red: 0.1490196078, green: 0.1490196078, blue: 0.1490196078, alpha: 1))       // #262626
-    static let classicDark3: Color = Color(#colorLiteral(red: 0.1647058824, green: 0.1647058824, blue: 0.1647058824, alpha: 1))       // #2A2A2A
+    static let classicDark1: Color = Color(#colorLiteral(red: 0.0862745098, green: 0.0862745098, blue: 0.0862745098, alpha: 1))      // #161616 Dakin
+    static let classicDark2: Color = Color(#colorLiteral(red: 0.1647058824, green: 0.1647058824, blue: 0.1647058824, alpha: 1))      // #2A2A2A Dakin
+    static let classicDark3: Color = Color(#colorLiteral(red: 0.1490196078, green: 0.1490196078, blue: 0.1490196078, alpha: 1))      // #262626 Dakin
     static let classicDark4: Color = Color(#colorLiteral(red: 0.462745098, green: 0.462745098, blue: 0.462745098, alpha: 1))       // #767676
-    static let classicDark5: Color = Color(#colorLiteral(red: 0.6392156863, green: 0.6392156863, blue: 0.6392156863, alpha: 1))       // #A3A3A3
+    static let classicDark5: Color = Color(#colorLiteral(red: 0.6392156863, green: 0.6392156863, blue: 0.6392156863, alpha: 1))      // #A3A3A3 Dakin
     static let classicDark6: Color = Color(#colorLiteral(red: 1, green: 1, blue: 1, alpha: 1))       // #FFFFFF
     
     static let classicLight0: Color = Color(#colorLiteral(red: 0, green: 0, blue: 0, alpha: 1))      // #000000
-    static let classicLight1: Color = Color(#colorLiteral(red: 0.4274509804, green: 0.4274509804, blue: 0.4274509804, alpha: 1))      // #6D6D6D
+    static let classicLight1: Color = Color(#colorLiteral(red: 0.4196078431, green: 0.4196078431, blue: 0.4196078431, alpha: 1))      // #6B6B6B Dakin
     static let classicLight2: Color = Color(#colorLiteral(red: 0.631372549, green: 0.6352941176, blue: 0.631372549, alpha: 1))      // #A1A2A1
-    static let classicLight3: Color = Color(#colorLiteral(red: 0.8745098039, green: 0.8745098039, blue: 0.8745098039, alpha: 1))      // #DFDFDF
-    static let classicLight4: Color = Color(#colorLiteral(red: 0.9411764706, green: 0.9411764706, blue: 0.9411764706, alpha: 1))      // #F0F0F0
-    static let classicLight5: Color = Color(#colorLiteral(red: 0.9764705882, green: 0.9764705882, blue: 0.9764705882, alpha: 1))      // #F9F9F9
+    static let classicLight3: Color = Color(#colorLiteral(red: 0.8980392157, green: 0.8980392157, blue: 0.8980392157, alpha: 1))      // #E5E5E5 Dakin
+    static let classicLight4: Color = Color(#colorLiteral(red: 0.9411764706, green: 0.9411764706, blue: 0.9411764706, alpha: 1))      // #F0F0F0 Dakin
+    static let classicLight5: Color = Color(#colorLiteral(red: 0.9607843137, green: 0.9607843137, blue: 0.9607843137, alpha: 1))      // #F5F5F5 Dakin
     static let classicLight6: Color = Color(#colorLiteral(red: 1, green: 1, blue: 1, alpha: 1))      // #FFFFFF
     
     static let oceanDark0: Color = Color(#colorLiteral(red: 0, green: 0, blue: 0, alpha: 1))         // #000000

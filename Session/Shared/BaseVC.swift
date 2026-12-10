@@ -91,9 +91,9 @@ public class BaseVC: UIViewController {
     internal func setUpNavBarSessionHeading(sessionProUIManager: SessionProUIManagerType) {
         let headingImageView = UIImageView(
             image: UIImage(named: "SessionHeading")?
-                .withRenderingMode(.alwaysOriginal)
+                .withRenderingMode(.alwaysTemplate)
         )
-        headingImageView.themeTintColor = .textPrimary
+        headingImageView.themeTintColor = .sessionButton_text  // Dakin: fluorescent in dark, black in light
         headingImageView.contentMode = .scaleAspectFit
         headingImageView.set(.width, to: 140)
         headingImageView.set(.height, to: Values.mediumFontSize)

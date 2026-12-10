@@ -165,7 +165,7 @@ public final class HomeVC: BaseVC, LibSessionRespondingViewController, UITableVi
         button.accessibilityLabel = "New conversation button"
         button.isAccessibilityElement = true
         button.clipsToBounds = true
-        // Dakin: a bold + so it reads clearly on the gradient
+        // Dakin: a bold black + so it reads clearly on the fluorescent button
         button.setImage(
             UIImage(systemName: "plus", withConfiguration: UIImage.SymbolConfiguration(pointSize: 22, weight: .bold))?
                 .withRenderingMode(.alwaysTemplate),
@@ -182,16 +182,11 @@ public final class HomeVC: BaseVC, LibSessionRespondingViewController, UITableVi
         )
         button.layer.cornerRadius = (HomeVC.newConversationButtonSize / 2)
         button.addTarget(self, action: #selector(createNewConversation), for: .touchUpInside)
-        // Dakin: the brand gradient sits behind the button so the dark + stays on top
-        let gradient = DakinGradientView(
-            frame: CGRect(x: 0, y: 0, width: HomeVC.newConversationButtonSize, height: HomeVC.newConversationButtonSize),
-            brand: true
+        button.setThemeBackgroundColor(.menuButton_background, for: .normal)
+        button.setThemeBackgroundColor(
+            .highlighted(.menuButton_background, alwaysDarken: true),
+            for: .highlighted
         )
-        gradient.layer.cornerRadius = (HomeVC.newConversationButtonSize / 2)
-        gradient.layer.masksToBounds = true
-        result.addSubview(gradient)
-        gradient.pin(to: result)
-        button.backgroundColor = .clear
         result.addSubview(button)
         button.pin(to: result)
         
@@ -277,9 +272,9 @@ public final class HomeVC: BaseVC, LibSessionRespondingViewController, UITableVi
         // Dakin: the word only, no big letter above it
         let sessionTitleImage: UIImageView = UIImageView(
             image: UIImage(named: "SessionHeading")?
-                .withRenderingMode(.alwaysOriginal)
+                .withRenderingMode(.alwaysTemplate)
         )
-        sessionTitleImage.themeTintColor = .textPrimary
+        sessionTitleImage.themeTintColor = .sessionButton_text  // Dakin: fluorescent in dark, black in light
         sessionTitleImage.contentMode = .scaleAspectFit
         sessionTitleImage.set(.height, to: 22)
         

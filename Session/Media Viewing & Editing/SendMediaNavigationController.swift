@@ -771,7 +771,7 @@ private class DoneButton: UIView {
             to: (InputViewButton.expandedSize / InputViewButton.size),
             themeBackgroundColor: .primary,
             themeBadgeBackgroundColor: .inputButton_background,
-            themeTintColor: .textPrimary
+            themeTintColor: .black  // Dakin: black on the fluorescent fill
         )
     }
     

@@ -18,7 +18,7 @@ public enum ThemeManager {
     fileprivate static let syncState: ThemeManagerSyncState = ThemeManagerSyncState(
         theme: Theme.defaultTheme,
         primaryColor: Theme.PrimaryColor.defaultPrimaryColor,
-        matchSystemNightModeSetting: false   // Default to `false`
+        matchSystemNightModeSetting: true   // Dakin: follow the phone by default
     )
     
     public static var currentTheme: Theme { syncState.state.theme }

@@ -102,9 +102,9 @@ open class SessionHostingViewController<Content>: UIHostingController<ModifiedCo
     public func setUpNavBarSessionHeading() {
         let headingImageView = UIImageView(
             image: UIImage(named: "SessionHeading")?
-                .withRenderingMode(.alwaysOriginal)
+                .withRenderingMode(.alwaysTemplate)
         )
-        headingImageView.themeTintColor = .textPrimary
+        headingImageView.themeTintColor = .sessionButton_text  // Dakin: fluorescent in dark, black in light
         headingImageView.contentMode = .scaleAspectFit
         headingImageView.set(.width, to: 150)
         headingImageView.set(.height, to: Values.mediumFontSize)

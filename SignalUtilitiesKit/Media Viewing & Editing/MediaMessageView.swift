@@ -150,11 +150,11 @@ public class MediaMessageView: UIView {
                 
             case .large:
                 label.font = UIFont.systemFont(ofSize: Values.scaleFromIPhone5To7Plus(18, 24))
-                label.themeTextColor = .primary
+                label.themeTextColor = .sessionButton_text  // Dakin: accent (fluorescent in dark, black in light)
                 
             case .small:
                 label.font = UIFont.systemFont(ofSize: Values.scaleFromIPhone5To7Plus(14, 14))
-                label.themeTextColor = .primary
+                label.themeTextColor = .sessionButton_text  // Dakin: accent (fluorescent in dark, black in light)
         }
         
         // Title for everything except these types
@@ -193,11 +193,11 @@ public class MediaMessageView: UIView {
                 
             case .large:
                 label.font = UIFont.systemFont(ofSize: Values.scaleFromIPhone5To7Plus(18, 24))
-                label.themeTextColor = .primary
+                label.themeTextColor = .sessionButton_text  // Dakin: accent (fluorescent in dark, black in light)
                 
             case .small:
                 label.font = UIFont.systemFont(ofSize: Values.scaleFromIPhone5To7Plus(14, 14))
-                label.themeTextColor = .primary
+                label.themeTextColor = .sessionButton_text  // Dakin: accent (fluorescent in dark, black in light)
         }
         
         // Subtitle for everything else except these types

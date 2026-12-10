@@ -232,7 +232,7 @@ struct PNOptionView: View {
                     Text("recommended".localized())
                         .bold()
                         .font(.system(size: Values.smallFontSize))
-                        .foregroundColor(themeColor: .primary)
+                        .foregroundColor(themeColor: .sessionButton_text)
                 }
             }
             .frame(maxWidth: .infinity)

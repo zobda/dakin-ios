@@ -92,15 +92,6 @@ final class VisibleMessageCell: MessageCell {
         return result
     }()
 
-    // Dakin: outgoing bubbles show the mint gradient
-    private lazy var outgoingGradientView: DakinGradientView = {
-        let result = DakinGradientView(frame: .zero)
-        result.layer.cornerRadius = VisibleMessageCell.largeCornerRadius
-        result.layer.masksToBounds = true
-        
-        return result
-    }()
-
     lazy var bubbleView: UIView = {
         let result = UIView()
         result.clipsToBounds = true
@@ -280,7 +271,6 @@ final class VisibleMessageCell: MessageCell {
         contentView.addSubview(replyButton)
         
         profilePictureViewContainer.addSubview(profilePictureView)
-        bubbleBackgroundView.addSubview(outgoingGradientView)
         bubbleBackgroundView.addSubview(bubbleView)
         
         replyButton.addSubview(replyIconImageView)
@@ -309,7 +299,6 @@ final class VisibleMessageCell: MessageCell {
         
         // Bubble background view
         bubbleView.pin(to: bubbleBackgroundView)
-        outgoingGradientView.pin(to: bubbleBackgroundView)
         
         // Reply button
         replyIconImageView.center(in: replyButton)
@@ -374,10 +363,8 @@ final class VisibleMessageCell: MessageCell {
        
         // Bubble view
         let bubbleBackgroundColor: ThemeValue = (cellViewModel.variant.isIncoming ? .messageBubble_incomingBackground : .messageBubble_outgoingBackground)
-        let showsGradient: Bool = !cellViewModel.variant.isIncoming
-        outgoingGradientView.isHidden = !showsGradient
-        bubbleView.themeBackgroundColor = (showsGradient ? .clear : bubbleBackgroundColor)
-        bubbleBackgroundView.themeBackgroundColor = (showsGradient ? .clear : bubbleBackgroundColor)
+        bubbleView.themeBackgroundColor = bubbleBackgroundColor
+        bubbleBackgroundView.themeBackgroundColor = bubbleBackgroundColor
         updateBubbleViewCorners()
         
         // Content view
@@ -922,7 +909,6 @@ final class VisibleMessageCell: MessageCell {
         bubbleBackgroundView.layer.maskedCorners = getCornerMask(from: cornersToRound)
         bubbleView.layer.cornerRadius = VisibleMessageCell.largeCornerRadius
         bubbleView.layer.maskedCorners = getCornerMask(from: cornersToRound)
-        outgoingGradientView.layer.maskedCorners = getCornerMask(from: cornersToRound)
     }
     
     override func dynamicUpdate(with cellViewModel: MessageViewModel, playbackInfo: ConversationViewModel.PlaybackInfo?) {

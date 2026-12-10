@@ -91,7 +91,7 @@ final class OptionView: UIView {
             let recommendedLabel: UILabel = UILabel()
             recommendedLabel.font = .boldSystemFont(ofSize: Values.smallFontSize)
             recommendedLabel.text = "recommended".localized()
-            recommendedLabel.themeTextColor = .primary
+            recommendedLabel.themeTextColor = .sessionButton_text  // Dakin: accent (fluorescent in dark, black in light)
             stackView.addArrangedSubview(recommendedLabel)
         }
         

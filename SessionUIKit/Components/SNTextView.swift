@@ -56,7 +56,7 @@ public final class SNTextView : UITextView, UITextViewDelegate {
         font = .systemFont(ofSize: Values.smallFontSize)
         themeBackgroundColor = .clear
         themeTextColor = .textPrimary
-        themeTintColor = .primary
+        themeTintColor = .sessionButton_text  // Dakin: accent (fluorescent in dark, black in light)
         themeBorderColor = .borderSeparator
         layer.borderWidth = 1
         layer.cornerRadius = SNTextField.cornerRadius

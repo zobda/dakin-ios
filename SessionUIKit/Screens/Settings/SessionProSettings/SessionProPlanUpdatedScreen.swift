@@ -47,7 +47,7 @@ public struct SessionProPlanUpdatedScreen: View {
                 Image("SessionGreen64")
                     .resizable()
                     .renderingMode(.template)
-                    .foregroundColor(themeColor: .primary)
+                    .foregroundColor(themeColor: .sessionButton_text)
                     .scaledToFit()
                     .frame(width: 100, height: 111)
                 

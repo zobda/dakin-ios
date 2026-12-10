@@ -31,7 +31,7 @@ public class PhotoGridViewCell: UICollectionViewCell {
     private let selectedBadgeView: UIImageView = {
         let result: UIImageView = UIImageView()
         result.image = UIImage(systemName: "checkmark.circle.fill")?.withRenderingMode(.alwaysTemplate)
-        result.themeTintColor = .primary
+        result.themeTintColor = .sessionButton_text  // Dakin: accent (fluorescent in dark, black in light)
         result.themeBorderColor = .textPrimary
         result.themeBackgroundColor = .textPrimary
         result.isHidden = true

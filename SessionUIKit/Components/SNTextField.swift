@@ -53,7 +53,7 @@ public final class SNTextField: UITextField {
     private func setUpStyle() {
         font = .systemFont(ofSize: Values.smallFontSize)
         themeTextColor = .textPrimary
-        themeTintColor = .primary
+        themeTintColor = .sessionButton_text  // Dakin: accent (fluorescent in dark, black in light)
         themeBorderColor = .borderSeparator
         themeAttributedPlaceholder = placeholder.map {
             ThemedAttributedString(

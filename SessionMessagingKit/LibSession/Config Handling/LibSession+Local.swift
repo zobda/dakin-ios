@@ -44,7 +44,12 @@ public extension LibSession.Cache {
                     return false
                 }
                 
-                return (local_get_setting(conf, key.rawValue) > 0)
+                let value = local_get_setting(conf, key.rawValue)
+                
+                /// Dakin: until the member picks a theme, follow the phone's light or dark setting
+                if key == .themeMatchSystemDayNightCycle && value < 0 { return true }
+                
+                return (value > 0)
         }
     }
     

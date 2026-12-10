@@ -217,7 +217,7 @@ public class ImageEditorTextViewController: OWSViewController, VAlignTextViewDel
         textView.themeBackgroundColor = .clear
         textView.isOpaque = false
         // We use a white cursor since we use a dark background.
-        textView.themeTintColor = .primary
+        textView.themeTintColor = .sessionButton_text  // Dakin: accent (fluorescent in dark, black in light)
         // TODO: Limit the size of the text?
         // textView.delegate = self
         textView.isScrollEnabled = true

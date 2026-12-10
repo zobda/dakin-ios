@@ -60,7 +60,7 @@ struct ScanQRCodeScreen: View {
                         Text("theContinue".localized())
                             .bold()
                             .font(.system(size: Values.mediumFontSize))
-                            .foregroundColor(themeColor: .primary)
+                            .foregroundColor(themeColor: .sessionButton_text)
                     }
                     
                     Spacer()

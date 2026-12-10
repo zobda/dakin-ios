@@ -46,7 +46,7 @@ final class InfoMessageCell: MessageCell {
     private lazy var actionLabel: UILabel = {
         let result: UILabel = UILabel()
         result.font = InfoMessageCell.font
-        result.themeTextColor = .primary
+        result.themeTextColor = .sessionButton_text  // Dakin: accent (fluorescent in dark, black in light)
         result.textAlignment = .center
         result.numberOfLines = 1
         result.isAccessibilityElement = true

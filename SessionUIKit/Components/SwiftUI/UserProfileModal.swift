@@ -87,7 +87,7 @@ public struct UserProfileModal: View {
                                 let (buttonSize, iconSize): (CGFloat, CGFloat) = isProfileImageExpanding ? (33, 20) : (24, 14)
                                 ZStack {
                                     Circle()
-                                        .foregroundColor(themeColor: .primary)
+                                        .foregroundColor(themeColor: .sessionButton_text)
                                         .frame(width: buttonSize, height: buttonSize)
                                     
                                     if let icon: UIImage = Lucide.image(icon: .qrCode, size: iconSize) {
@@ -139,7 +139,7 @@ public struct UserProfileModal: View {
                                     .frame(width: 18, height: 18)
                                     .background(
                                         Circle()
-                                            .foregroundColor(themeColor: .primary)
+                                            .foregroundColor(themeColor: .sessionButton_text)
                                             .frame(width: 33, height: 33)
                                     )
                                     .onTapGesture {

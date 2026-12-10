@@ -1,9 +1,9 @@
 // Copyright © 2022 Rangeproof Pty Ltd. All rights reserved.
 
 import UIKit.UIColor
+// Dakin: #E6FF00 fills with black on top; accents fluorescent in dark, black in light
 import SwiftUI
 
-// Dakin: mint fills with #06271B ink, #0EA37A accent for secondary borders and active items.
 internal enum Theme_ClassicDark: ThemeColors {
     static let theme: [ThemeValue: UIColor] = [
         // General
@@ -35,14 +35,14 @@ internal enum Theme_ClassicDark: ThemeColors {
         // MessageBubble
         .messageBubble_outgoingBackground: .primary(),
         .messageBubble_incomingBackground: .classicDark2,
-        .messageBubble_outgoingText: .dakinInk,
+        .messageBubble_outgoingText: .black,
         .messageBubble_incomingText: .classicDark6,
         .messageBubble_overlay: .black_06,
         .messageBubble_deliveryStatus: .classicDark5,
 
         // MenuButton
         .menuButton_background: .primary(),
-        .menuButton_icon: .dakinInk,
+        .menuButton_icon: .black,
         .menuButton_outerShadow: .primary(),
         .menuButton_innerShadow: .classicDark6,
         
@@ -59,15 +59,15 @@ internal enum Theme_ClassicDark: ThemeColors {
         .sessionButton_text: .primary(),
         .sessionButton_background: .clear,
         .sessionButton_highlight: .classicDark6.withAlphaComponent(0.3),
-        .sessionButton_border: .dakinAccent,
-        .sessionButton_filledText: .dakinInk,
+        .sessionButton_border: .primary(),
+        .sessionButton_filledText: .black,
         .sessionButton_filledBackground: .primary(),
         .sessionButton_filledHighlight: .classicDark3,
         .sessionButton_destructiveText: .dangerDark,
         .sessionButton_destructiveBackground: .clear,
         .sessionButton_destructiveHighlight: .dangerDark.withAlphaComponent(0.3),
         .sessionButton_destructiveBorder: .dangerDark,
-        .sessionButton_primaryFilledText: .dakinInk,
+        .sessionButton_primaryFilledText: .black,
         .sessionButton_primaryFilledBackground: .primary(),
         
         // SolidButton
@@ -93,7 +93,7 @@ internal enum Theme_ClassicDark: ThemeColors {
         .conversationButton_unreadBackground: .classicDark1,
         .conversationButton_unreadStripBackground: .primary(),
         .conversationButton_unreadBubbleBackground: .primary(),
-        .conversationButton_unreadBubbleText: .dakinInk,
+        .conversationButton_unreadBubbleText: .black,
         .conversationButton_swipeDestructive: .dangerDark,
         .conversationButton_swipeSecondary: .classicDark2,
         .conversationButton_swipeTertiary: Theme.PrimaryColor.orange.color,
@@ -106,7 +106,7 @@ internal enum Theme_ClassicDark: ThemeColors {
         .contextMenu_background: .classicDark1,
         .contextMenu_highlight: .primary(),
         .contextMenu_text: .classicDark6,
-        .contextMenu_textHighlight: .classicDark0,
+        .contextMenu_textHighlight: .black,
         
         // Call
         .callAccept_background: Theme.PrimaryColor.green.color,
@@ -158,14 +158,14 @@ internal enum Theme_ClassicDark: ThemeColors {
         // MessageBubble
         .messageBubble_outgoingBackground: .primary(),
         .messageBubble_incomingBackground: .classicDark2,
-        .messageBubble_outgoingText: .dakinInk,
+        .messageBubble_outgoingText: .black,
         .messageBubble_incomingText: .classicDark6,
         .messageBubble_overlay: .black_06,
         .messageBubble_deliveryStatus: .classicDark5,
 
         // MenuButton
         .menuButton_background: .primary(),
-        .menuButton_icon: .dakinInk,
+        .menuButton_icon: .black,
         .menuButton_outerShadow: .primary(),
         .menuButton_innerShadow: .classicDark6,
         
@@ -182,15 +182,15 @@ internal enum Theme_ClassicDark: ThemeColors {
         .sessionButton_text: .primary(),
         .sessionButton_background: .clear,
         .sessionButton_highlight: .classicDark6.opacity(0.3),
-        .sessionButton_border: .dakinAccent,
-        .sessionButton_filledText: .dakinInk,
+        .sessionButton_border: .primary(),
+        .sessionButton_filledText: .black,
         .sessionButton_filledBackground: .primary(),
         .sessionButton_filledHighlight: .classicDark3,
         .sessionButton_destructiveText: .dangerDark,
         .sessionButton_destructiveBackground: .clear,
         .sessionButton_destructiveHighlight: .dangerDark.opacity(0.3),
         .sessionButton_destructiveBorder: .dangerDark,
-        .sessionButton_primaryFilledText: .dakinInk,
+        .sessionButton_primaryFilledText: .black,
         .sessionButton_primaryFilledBackground: .primary(),
         
         // SolidButton
@@ -215,8 +215,8 @@ internal enum Theme_ClassicDark: ThemeColors {
         .conversationButton_background: .classicDark1,
         .conversationButton_unreadBackground: .classicDark2,
         .conversationButton_unreadStripBackground: .primary(),
-        .conversationButton_unreadBubbleBackground: .primary(),
-        .conversationButton_unreadBubbleText: .dakinInk,
+        .conversationButton_unreadBubbleBackground: .classicDark3,
+        .conversationButton_unreadBubbleText: .black,
         .conversationButton_swipeDestructive: .dangerDark,
         .conversationButton_swipeSecondary: .classicDark2,
         .conversationButton_swipeTertiary: Theme.PrimaryColor.orange.colorSwiftUI,
@@ -229,7 +229,7 @@ internal enum Theme_ClassicDark: ThemeColors {
         .contextMenu_background: .classicDark1,
         .contextMenu_highlight: .primary(),
         .contextMenu_text: .classicDark6,
-        .contextMenu_textHighlight: .classicDark0,
+        .contextMenu_textHighlight: .black,
         
         // Call
         .callAccept_background: Theme.PrimaryColor.green.colorSwiftUI,

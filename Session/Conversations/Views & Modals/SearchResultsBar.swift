@@ -42,7 +42,7 @@ public final class SearchResultsBar: UIView {
         let icon = #imageLiteral(resourceName: "ic_chevron_up").withRenderingMode(.alwaysTemplate)
         let result: UIButton = UIButton()
         result.setImage(icon, for: UIControl.State.normal)
-        result.themeTintColor = .primary
+        result.themeTintColor = .sessionButton_text  // Dakin: accent (fluorescent in dark, black in light)
         result.addTarget(self, action: #selector(handleUpButtonTapped), for: UIControl.Event.touchUpInside)
         
         return result
@@ -52,7 +52,7 @@ public final class SearchResultsBar: UIView {
         let icon = #imageLiteral(resourceName: "ic_chevron_down").withRenderingMode(.alwaysTemplate)
         let result: UIButton = UIButton()
         result.setImage(icon, for: UIControl.State.normal)
-        result.themeTintColor = .primary
+        result.themeTintColor = .sessionButton_text  // Dakin: accent (fluorescent in dark, black in light)
         result.addTarget(self, action: #selector(handleDownButtonTapped), for: UIControl.Event.touchUpInside)
         
         return result

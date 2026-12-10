@@ -81,7 +81,7 @@ public final class InputTextView: UITextView, UITextViewDelegate {
         font = InputTextView.defaultFont
         themeBackgroundColor = .clear
         themeTextColor = InputTextView.defaultThemeTextColor
-        themeTintColor = .primary
+        themeTintColor = .sessionButton_text  // Dakin: accent (fluorescent in dark, black in light)
         
         heightConstraint.isActive = true
         let horizontalInset: CGFloat = 2
