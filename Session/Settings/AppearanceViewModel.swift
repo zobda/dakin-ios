@@ -153,29 +153,8 @@ class AppearanceViewModel: SessionTableViewModel, NavigatableStateHolder, Observ
         previousState: State,
         viewModel: AppearanceViewModel
     ) -> [SectionModel] {
+            // Dakin: light theme only, so no theme or dark mode choices.
             return [
-                SectionModel(
-                    model: .themes,
-                    elements: [Theme.classicLight, .classicDark].map { theme in  // Dakin: light and dark only
-                        SessionCell.Info(
-                            id: .theme(theme.rawValue),
-                            leadingAccessory: .custom(
-                                info: ThemePreviewView.Info(theme: theme)
-                            ),
-                            title: theme.title,
-                            trailingAccessory: .radio(
-                                isSelected: (state.theme == theme)
-                            ),
-                            onTap: { [dependencies = viewModel.dependencies] in
-                                ThemeManager.updateThemeState(theme: theme)
-                                // Update trigger only if it's not set to true
-                                if !dependencies[defaults: .standard, key: .hasChangedTheme] {
-                                    dependencies[defaults: .standard, key: .hasChangedTheme] = true
-                                }
-                            }
-                        )
-                    }
-                ),
                 SectionModel(
                     model: .primaryColor,
                     elements: [
@@ -185,27 +164,6 @@ class AppearanceViewModel: SessionTableViewModel, NavigatableStateHolder, Observ
                                 info: ThemeMessagePreviewView.Info()
                             ),
                             isEnabled: false
-                        )
-                    ]
-                ),
-                SectionModel(
-                    model: .autoDarkMode,
-                    elements: [
-                        SessionCell.Info(
-                            id: .darkModeMatchSystemSettings,
-                            title: "appearanceAutoDarkMode".localized(),
-                            subtitle: "followSystemSettings".localized(),
-                            trailingAccessory: .toggle(
-                                state.autoDarkModeEnabled,
-                                oldValue: previousState.autoDarkModeEnabled
-                            ),
-                            onTap: {
-                                ThemeManager.updateThemeState(
-                                    theme: state.theme,                 /// Keep the current value
-                                    primaryColor: state.primaryColor,   /// Keep the current value
-                                    matchSystemNightModeSetting: !state.autoDarkModeEnabled
-                                )
-                            }
                         )
                     ]
                 ),

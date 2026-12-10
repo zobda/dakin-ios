@@ -9,8 +9,7 @@ const { chromium } = require("playwright");
 
 const ASSETS = "Session/Meta/Images.xcassets";
 const MINT = ["#5CF2C2", "#0EA37A"]; // brand gradient: mint to deeper green
-const ICON_BG = ["#FFFFFF", "#D7FFF0", "#5CF2C2"]; // "Na'na" app colour
-const INK = "#0A0E14";
+const ICON_INK = "#FFFFFF"; // white D on the mint gradient: no black
 
 // Letters are 100 units high with 24-unit strokes. A horizontal gap through
 // every letter gives the broken-letter look.
@@ -111,9 +110,9 @@ async function render(page, svg, w, h, file, transparent) {
     }
   }
 
-  // App icon: black D on the mint gradient, no transparency.
+  // App icon: white D on the mint gradient, no transparency.
   const bg = `<rect width="1024" height="1024" fill="url(#bg)"/>`;
-  const icon = markSvg("D", 1024, 1024, INK, gradient("bg", ICON_BG, "1", "1"), bg)
+  const icon = markSvg("D", 1024, 1024, ICON_INK, gradient("bg", MINT, "1", "1"), bg)
     // Keep the D at about half the icon.
     .replace(/scale\(([\d.]+)\)/, () => "scale(5.2)")
     .replace(/translate\(([-\d.]+) ([-\d.]+)\)/, () => `translate(${(1024 - 130 * 5.2) / 2} ${(1024 - 100 * 5.2) / 2})`);

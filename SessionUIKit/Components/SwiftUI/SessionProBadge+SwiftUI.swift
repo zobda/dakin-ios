@@ -11,7 +11,10 @@ public struct SessionProBadge_SwiftUI: View {
         self.themeBackgroundColor = themeBackgroundColor
     }
     
-    public var body: some View {
+    /// Dakin has no Pro, so the badge is never drawn, not even for Session users who have it.
+    public var body: some View { EmptyView() }
+
+    private var sessionBody: some View {
         ZStack {
             RoundedRectangle(cornerRadius: size.cornerRadius)
                 .fill(themeColor: themeBackgroundColor)

@@ -32,7 +32,6 @@ jobs:
 
       - name: Build for the iOS Simulator
         run: |
-          set -o pipefail
           xcodebuild build \
             -project Session.xcodeproj \
             -scheme Session \
@@ -43,7 +42,11 @@ jobs:
             CODE_SIGN_IDENTITY=- \
             DEVELOPMENT_TEAM= \
             PROVISIONING_PROFILE_SPECIFIER= \
-            | tee build.log | grep -E '^(error|warning: unable)|error:|BUILD (SUCCEEDED|FAILED)' || true
+            > build.log 2>&1 || {
+              # Raw logs are not reachable from outside, so report errors as annotations.
+              grep -E 'error:' build.log | sort -u | head -40 | sed 's/^/::error::/'
+              exit 1
+            }
           test -d build/Build/Products/Debug-iphonesimulator/Session.app
 
       # Without its entitlements the app cannot open its App Group

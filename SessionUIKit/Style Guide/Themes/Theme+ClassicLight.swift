@@ -3,6 +3,7 @@
 import UIKit.UIColor
 import SwiftUI
 
+// Dakin: white and mint only; buttons, borders and markers use mint.
 internal enum Theme_ClassicLight: ThemeColors {
     static let theme: [ThemeValue: UIColor] = [
         // General
@@ -48,8 +49,8 @@ internal enum Theme_ClassicLight: ThemeColors {
         // RadioButton
         .radioButton_selectedBackground: .primary(),
         .radioButton_unselectedBackground: .clear,
-        .radioButton_selectedBorder: .classicLight0,
-        .radioButton_unselectedBorder: .classicLight0,
+        .radioButton_selectedBorder: .primary(),
+        .radioButton_unselectedBorder: .classicLight2,
         .radioButton_disabledSelectedBackground: .disabledLight,
         .radioButton_disabledUnselectedBackground: .clear,
         .radioButton_disabledBorder: .disabledLight,
@@ -58,15 +59,15 @@ internal enum Theme_ClassicLight: ThemeColors {
         .sessionButton_text: .classicLight0,
         .sessionButton_background: .clear,
         .sessionButton_highlight: .classicLight0.withAlphaComponent(0.1),
-        .sessionButton_border: .classicLight0,
-        .sessionButton_filledText: .classicLight6,
-        .sessionButton_filledBackground: .classicLight0,
+        .sessionButton_border: .primary(),
+        .sessionButton_filledText: .classicLight0,
+        .sessionButton_filledBackground: .primary(),
         .sessionButton_filledHighlight: .classicLight1,
         .sessionButton_destructiveText: .dangerLight,
         .sessionButton_destructiveBackground: .clear,
         .sessionButton_destructiveHighlight: .dangerLight.withAlphaComponent(0.3),
         .sessionButton_destructiveBorder: .dangerLight,
-        .sessionButton_primaryFilledText: .black,
+        .sessionButton_primaryFilledText: .classicLight0,
         .sessionButton_primaryFilledBackground: .primary(),
         
         // SolidButton
@@ -121,10 +122,10 @@ internal enum Theme_ClassicLight: ThemeColors {
         // Profile
         .profileIcon: .primary(),
         .profileIcon_greenPrimaryColor: .primary(),
-        .profileIcon_background: .black,
+        .profileIcon_background: .classicLight4,
         
         // Unread Marker
-        .unreadMarker: .black
+        .unreadMarker: .primary()
     ]
     
     static let themeSwiftUI: [ThemeValue: Color] = [
@@ -171,8 +172,8 @@ internal enum Theme_ClassicLight: ThemeColors {
         // RadioButton
         .radioButton_selectedBackground: .primary(),
         .radioButton_unselectedBackground: .clear,
-        .radioButton_selectedBorder: .classicLight0,
-        .radioButton_unselectedBorder: .classicLight0,
+        .radioButton_selectedBorder: .primary(),
+        .radioButton_unselectedBorder: .classicLight2,
         .radioButton_disabledSelectedBackground: .disabledLight,
         .radioButton_disabledUnselectedBackground: .clear,
         .radioButton_disabledBorder: .disabledLight,
@@ -181,15 +182,15 @@ internal enum Theme_ClassicLight: ThemeColors {
         .sessionButton_text: .classicLight0,
         .sessionButton_background: .clear,
         .sessionButton_highlight: .classicLight0.opacity(0.1),
-        .sessionButton_border: .classicLight0,
-        .sessionButton_filledText: .classicLight6,
-        .sessionButton_filledBackground: .classicLight0,
+        .sessionButton_border: .primary(),
+        .sessionButton_filledText: .classicLight0,
+        .sessionButton_filledBackground: .primary(),
         .sessionButton_filledHighlight: .classicLight1,
         .sessionButton_destructiveText: .dangerLight,
         .sessionButton_destructiveBackground: .clear,
         .sessionButton_destructiveHighlight: .dangerLight.opacity(0.3),
         .sessionButton_destructiveBorder: .dangerLight,
-        .sessionButton_primaryFilledText: .black,
+        .sessionButton_primaryFilledText: .classicLight0,
         .sessionButton_primaryFilledBackground: .primary(),
         
         // SolidButton
@@ -244,9 +245,9 @@ internal enum Theme_ClassicLight: ThemeColors {
         // Profile
         .profileIcon: .primary(),
         .profileIcon_greenPrimaryColor: .primary(),
-        .profileIcon_background: .black,
+        .profileIcon_background: .classicLight4,
         
         // Unread Marker
-        .unreadMarker: .black
+        .unreadMarker: .primary()
     ]
 }

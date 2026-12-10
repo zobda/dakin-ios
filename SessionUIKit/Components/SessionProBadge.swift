@@ -113,6 +113,12 @@ public class SessionProBadge: UIView {
     
     // MARK: -  Initialization
     
+    /// Dakin has no Pro, so the badge always stays hidden, not even for Session users who have it.
+    public override var isHidden: Bool {
+        get { true }
+        set { super.isHidden = true }
+    }
+
     public init(size: Size, themeBackgroundColor: ThemeValue = .primary) {
         self.size = size
         super.init(frame: CGRect(x: 0, y: 0, width: size.width, height: size.height))
