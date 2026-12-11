@@ -28,9 +28,9 @@ def shot(name):
     print("saved", path, flush=True)
 
 
-def launch():
+def launch(*extra):
     simctl("terminate", UDID, BUNDLE)
-    simctl("launch", UDID, BUNDLE, "-AppleLanguages", f"({LANG})", "-AppleLocale", LANG, "-DakinAutoPilot")
+    simctl("launch", UDID, BUNDLE, "-AppleLanguages", f"({LANG})", "-AppleLocale", LANG, "-DakinAutoPilot", *extra)
 
 
 simctl("uninstall", UDID, BUNDLE)
@@ -46,3 +46,9 @@ simctl("ui", UDID, "appearance", "dark")
 launch()
 time.sleep(25)
 shot("dark-05-settings")
+
+# Settings again with the candidate right-to-left fix switched on
+simctl("ui", UDID, "appearance", "light")
+launch("-DakinRTLFix")
+time.sleep(25)
+shot("light-06-settings-rtlfix")

@@ -55,7 +55,11 @@ struct PNModeScreen: View {
             ThemeColor(.backgroundPrimary).ignoresSafeArea()
             ProgressView()
         }
-        .onAppear { register() }
+        .onAppear {
+            /// The screenshot run can't answer the notification permission prompt, so it uses slow mode
+            if dakinAutoPilot { currentSelection = .slow }
+            register()
+        }
     }
     
     private var sessionBody: some View {

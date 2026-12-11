@@ -1,0 +1,9 @@
+# Dakin server. No secrets here: the database id is filled in when the database is created.
+name = "dakin-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "dakin"
+database_id = "SET_WHEN_CREATED"
