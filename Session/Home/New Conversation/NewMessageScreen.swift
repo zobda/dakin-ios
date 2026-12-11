@@ -54,6 +54,10 @@ struct NewMessageScreen: View {
     }
     
     fileprivate func startNewPrivateChatIfPossible(with sessionId: String, onError: (() -> ())?) {
+        if DakinAPI.isNumber(sessionId) {
+            return startNewDM(withDakinNumber: sessionId, onError: onError)
+        }
+        
         if !KeyPair.isValidHexEncodedPublicKey(candidate: sessionId) {
             errorString = "qrNotAccountId".localized()
             
@@ -82,6 +86,11 @@ struct NewMessageScreen: View {
                     errorString = "accountIdErrorInvalid".localized()
             }
             return
+        }
+        
+        // Dakin: a six-digit number is looked up on the Dakin server
+        if DakinAPI.isNumber(accountIdOrONS) {
+            return startNewDM(withDakinNumber: accountIdOrONS, onError: nil)
         }
         
         // This could be an ONS name
@@ -118,6 +127,36 @@ struct NewMessageScreen: View {
                     }
                 }
         }
+    }
+    
+    private func startNewDM(withDakinNumber number: String, onError: (() -> ())?) {
+        guard let navigationController = self.host.controller?.navigationController else { return }
+        
+        ModalActivityIndicatorViewController
+            .present(fromViewController: navigationController, canCancel: false) { [dependencies] modalActivityIndicator in
+                Task {
+                    let result: Result<String, Error> = await Result(catching: {
+                        try await DakinAPI.lookup(number, using: dependencies).sessionId
+                    })
+                    
+                    await MainActor.run {
+                        modalActivityIndicator.dismiss {
+                            switch result {
+                                case .success(let sessionId) where KeyPair.isValidHexEncodedPublicKey(candidate: sessionId):
+                                    self.startNewDM(with: sessionId)
+                                    
+                                case .failure(let error as DakinAPI.Failure) where error.code == "not_found":
+                                    self.errorString = "dakinNumberNotFound".localized()
+                                    onError?()
+                                    
+                                default:
+                                    self.errorString = "dakinNumberError".localized()
+                                    onError?()
+                            }
+                        }
+                    }
+                }
+            }
     }
     
     @MainActor private func startNewDM(with sessionId: String) {

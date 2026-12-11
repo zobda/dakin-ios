@@ -32,6 +32,31 @@ OVERRIDES = {
     "CFBundleName": {"en": "Dakin", "ar": "Dakin"},
 }
 
+# Dakin's own strings, added to Localizable.xcstrings.
+ADDED = {
+    "dakinNumberTitle": {"en": "Choose your number", "ar": "اختر رقمك"},
+    "dakinNumberDescription": {
+        "en": "Your six-digit number is how people find you on Dakin. You share it instead of the long Account ID.",
+        "ar": "رقمك من ست خانات هو اللي يوصلك فيه الناس على Dakin، وتشاركه بدل المعرّف الطويل.",
+    },
+    "dakinNumberRandom": {"en": "Random", "ar": "عشوائي"},
+    "dakinNumberSpecial": {"en": "Special", "ar": "مميز"},
+    "dakinNumberRandomDescription": {
+        "en": "Pick one of these six. They are offered once.",
+        "ar": "اختر واحد من هذي الستة. تنعرض مرة وحدة.",
+    },
+    "dakinNumberSpecialPlaceholder": {"en": "Type a six-digit number", "ar": "اكتب رقم من ست خانات"},
+    "dakinNumberAvailable": {"en": "This number is available", "ar": "الرقم متاح"},
+    "dakinNumberTaken": {"en": "This number is taken", "ar": "الرقم محجوز"},
+    "dakinNumberError": {"en": "Something went wrong. Try again.", "ar": "صار خطأ. حاول مرة ثانية."},
+    "dakinNumberNotFound": {"en": "No account has this number", "ar": "ما فيه حساب بهذا الرقم"},
+    "dakinNumberYours": {"en": "Your number", "ar": "رقمك"},
+    "dakinInvite": {
+        "en": "Message me on Dakin. My number is:",
+        "ar": "راسلني على Dakin. رقمي:",
+    },
+}
+
 
 def rename(node):
     if isinstance(node, dict):
@@ -53,6 +78,15 @@ def apply(path):
         for lang, text in OVERRIDES.get(key, {}).items():
             localizations[lang] = {"stringUnit": {"state": "translated", "value": text}}
         entry["localizations"] = localizations
+
+    if path.endswith("Localizable.xcstrings"):
+        for key, texts in ADDED.items():
+            catalogue["strings"][key] = {
+                "extractionState": "manual",
+                "localizations": {
+                    lang: {"stringUnit": {"state": "translated", "value": text}} for lang, text in texts.items()
+                },
+            }
 
     with open(path, "w", encoding="utf-8") as f:
         json.dump(catalogue, f, ensure_ascii=False, indent=2, separators=(",", " : "))

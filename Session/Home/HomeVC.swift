@@ -157,6 +157,38 @@ public final class HomeVC: BaseVC, LibSessionRespondingViewController, UITableVi
     }()
     
     private static var dakinAutoPilotDone: Bool = false
+    private var isCheckingDakinNumber: Bool = false
+    
+    /// Dakin: an account without a six-digit number picks one before using the app
+    private func showDakinNumberPickerIfNeeded() {
+        let dependencies: Dependencies = viewModel.dependencies
+        
+        guard
+            DakinAPI.baseURL != nil,
+            dependencies[cache: .general].userExists,
+            DakinNumberStore.number(using: dependencies) == nil,
+            !isCheckingDakinNumber,
+            presentedViewController == nil
+        else { return }
+        
+        isCheckingDakinNumber = true
+        Task { [weak self] in
+            let number: String? = await DakinNumberStore.refresh(using: dependencies)
+            
+            await MainActor.run {
+                self?.isCheckingDakinNumber = false
+                guard number == nil, let self = self, self.presentedViewController == nil else { return }
+                
+                var picker: UIViewController?
+                let screen = DakinNumberScreen(using: dependencies) { picker?.dismiss(animated: true) }
+                let viewController = SessionHostingViewController(rootView: screen)
+                viewController.modalPresentationStyle = .fullScreen
+                viewController.isModalInPresentation = true
+                picker = viewController
+                self.present(viewController, animated: true)
+            }
+        }
+    }
     
     private lazy var newConversationButton: UIView = {
         let result: UIView = UIView()
@@ -427,6 +459,8 @@ public final class HomeVC: BaseVC, LibSessionRespondingViewController, UITableVi
         viewModel.dependencies[singleton: .notificationsManager].scheduleSessionNetworkPageLocalNotifcation(force: false)
         
         viewModel.viewDidAppear()
+        
+        showDakinNumberPickerIfNeeded()
         
         if dakinAutoPilot && !HomeVC.dakinAutoPilotDone {
             HomeVC.dakinAutoPilotDone = true

@@ -66,7 +66,7 @@ class SettingsViewModel: SessionListScreenContent.ViewModelType, NavigationItemS
         
         var title: String? {
             switch self {
-                case .sessionId: return "accountIdYours".localized()
+                case .sessionId: return "dakinNumberYours".localized()
                 default: return nil
             }
         }
@@ -409,6 +409,8 @@ class SettingsViewModel: SessionListScreenContent.ViewModelType, NavigationItemS
                 )
             ]
         )
+        // Dakin: once the member has a six-digit number it is what is shown, copied and shared
+        let shownId: String = (DakinNumberStore.number(using: viewModel.dependencies) ?? state.profile.id)
         let sessionId: SectionModel = SectionModel(
             model: .sessionId,
             elements: [
@@ -417,7 +419,7 @@ class SettingsViewModel: SessionListScreenContent.ViewModelType, NavigationItemS
                     variant: .cell(
                         info: ListItemCell.Info(
                             title: SessionListScreenContent.TextInfo(
-                                state.profile.id,
+                                shownId,
                                 font: .Display.extraLarge,
                                 alignment: .center,
                                 interaction: .copy
@@ -426,7 +428,7 @@ class SettingsViewModel: SessionListScreenContent.ViewModelType, NavigationItemS
                     ),
                     accessibility: Accessibility(
                         identifier: "Account ID",
-                        label: state.profile.id
+                        label: shownId
                     )
                 ),
                 SessionListScreenContent.ListItemInfo(
@@ -442,7 +444,7 @@ class SettingsViewModel: SessionListScreenContent.ViewModelType, NavigationItemS
                                         label: "Share button"
                                     ),
                                     action: { [weak viewModel] _ in
-                                        viewModel?.shareAccountId(state.profile.id)
+                                        viewModel?.shareAccountId(shownId)
                                     }
                                 )
                             ),
@@ -455,7 +457,7 @@ class SettingsViewModel: SessionListScreenContent.ViewModelType, NavigationItemS
                                         label: "Copy button"
                                     ),
                                     action: { [weak viewModel] buttonViewModel in
-                                        viewModel?.copyAccountId(state.profile.id, buttonViewModel: buttonViewModel)
+                                        viewModel?.copyAccountId(shownId, buttonViewModel: buttonViewModel)
                                     }
                                 )
                             )
@@ -530,9 +532,7 @@ class SettingsViewModel: SessionListScreenContent.ViewModelType, NavigationItemS
                         )
                     ),
                     onTap: { [weak viewModel] in
-                        let invitation: String = "accountIdShare"
-                            .put(key: "account_id", value: state.profile.id)
-                            .localized()
+                        let invitation: String = "dakinInvite".localized() + "\n\n\(shownId)"
                         
                         viewModel?.transitionToScreen(
                             UIActivityViewController(

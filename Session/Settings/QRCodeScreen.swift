@@ -66,7 +66,29 @@ struct QRCodeScreen: View {
     
     func continueWithAccountId(onSuccess: (() -> ())?, onError: (() -> ())?) {
         let hexEncodedPublicKey = accountId
-        startNewPrivateChatIfPossible(with: hexEncodedPublicKey, onError: onError)
+        
+        /// Dakin: a scanned six-digit number is turned into its Account ID by the Dakin server first
+        guard DakinAPI.isNumber(hexEncodedPublicKey) else {
+            return startNewPrivateChatIfPossible(with: hexEncodedPublicKey, onError: onError)
+        }
+        
+        Task {
+            let result: Result<String, Error> = await Result(catching: {
+                try await DakinAPI.lookup(hexEncodedPublicKey, using: dependencies).sessionId
+            })
+            
+            await MainActor.run {
+                switch result {
+                    case .success(let sessionId): startNewPrivateChatIfPossible(with: sessionId, onError: onError)
+                    case .failure(let error as DakinAPI.Failure) where error.code == "not_found":
+                        errorString = "dakinNumberNotFound".localized()
+                        onError?()
+                    case .failure:
+                        errorString = "dakinNumberError".localized()
+                        onError?()
+                }
+            }
+        }
     }
 }
 
@@ -82,7 +104,7 @@ struct MyQRCodeScreen: View {
             spacing: Values.mediumSpacing
         ) {
             QRCodeView(
-                string: dependencies[cache: .general].sessionId.hexString,
+                string: DakinNumberStore.shareableId(using: dependencies),
                 hasBackground: false,
                 logo: "SessionWhite40", // stringlint:ignore
                 themeStyle: ThemeManager.currentTheme.interfaceStyle

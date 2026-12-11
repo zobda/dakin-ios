@@ -73,7 +73,7 @@ struct StartConversationScreen: View {
                             title: "sessionInviteAFriend".localized()
                         ) {
                             let viewController: SessionHostingViewController = SessionHostingViewController(
-                                rootView: InviteAFriendScreen(accountId: dependencies[cache: .general].sessionId.hexString)
+                                rootView: InviteAFriendScreen(accountId: DakinNumberStore.shareableId(using: dependencies))
                             )
                             viewController.setNavBarTitle("sessionInviteAFriend".localized())
                             viewController.setUpDismissingButton(on: .right)
@@ -88,7 +88,8 @@ struct StartConversationScreen: View {
                     }
                     .padding(.bottom, Values.mediumSpacing)
                     
-                    Text("accountIdYours".localized())
+                    // Dakin: the six-digit number replaces the long Account ID once the member has one
+                    Text((DakinNumberStore.number(using: dependencies) == nil ? "accountIdYours" : "dakinNumberYours").localized())
                         .font(.system(size: Values.mediumLargeFontSize))
                         .foregroundColor(themeColor: .textPrimary)
                     
@@ -97,7 +98,7 @@ struct StartConversationScreen: View {
                         .foregroundColor(themeColor: .textSecondary)
                     
                     QRCodeView(
-                        string: dependencies[cache: .general].sessionId.hexString,
+                        string: DakinNumberStore.shareableId(using: dependencies),
                         hasBackground: false,
                         logo: "SessionWhite40", // stringlint:ignore
                         themeStyle: ThemeManager.currentTheme.interfaceStyle
