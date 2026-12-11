@@ -171,7 +171,7 @@ struct DakinNumberScreen: View {
                 accessibility: Accessibility(identifier: "Special number", label: "Special number")
             )
             .keyboardType(.numberPad)
-            .onChange(of: specialNumber) { _, value in
+            .onChange(of: specialNumber) { value in
                 specialAvailable = nil
                 error = nil
                 guard DakinAPI.isNumber(value) else { return }
