@@ -66,7 +66,7 @@ class SettingsViewModel: SessionListScreenContent.ViewModelType, NavigationItemS
         
         var title: String? {
             switch self {
-                case .sessionId: return "dakinNumberYours".localized()
+                case .sessionId: return (DakinAPI.baseURL == nil ? "accountIdYours" : "dakinNumberYours").localized()
                 default: return nil
             }
         }

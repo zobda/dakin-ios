@@ -4,8 +4,6 @@ import SwiftUI
 import SessionUIKit
 
 struct VersionFooterView: View {
-    private static let footerHeight: CGFloat = 75
-    
     let numVersionTapsRequired: Int
     let logoTapCallback: () -> Void
     let versionTapCallback: () -> Void
@@ -54,6 +52,7 @@ struct VersionFooterView: View {
                 .foregroundColor(themeColor: .textSecondary)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
+                .environment(\.layoutDirection, .leftToRight)
             
             Text(versionText)
                 .font(.Body.extraSmallRegular)
@@ -65,7 +64,10 @@ struct VersionFooterView: View {
                     handleVersionTap()
                 }
         }
-        .frame(height: Self.footerHeight)
+        /// Dakin: no fixed height, so the credit line can wrap and stay readable in Arabic and on small phones
+        .frame(maxWidth: .infinity)
+        .padding(.horizontal, Values.largeSpacing)
+        .padding(.vertical, Values.mediumSpacing)
     }
     
     private func handleVersionTap() {

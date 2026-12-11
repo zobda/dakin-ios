@@ -3,15 +3,9 @@
 import SwiftUI
 import Combine
 
-/// Dakin: debug-only probes for the screenshot run (see Scripts/dakin/screens.py)
-private let dakinRtlProbe: Bool = ProcessInfo.processInfo.arguments.contains("-DakinAutoPilot")
-private let dakinRtlFix: Bool = ProcessInfo.processInfo.arguments.contains("-DakinRTLFix")
-
 public struct SessionListScreen<ViewModel: SessionListScreenContent.ViewModelType>: View {
     @EnvironmentObject var host: HostWrapper
     @EnvironmentObject var toolbarManager: ToolbarManager
-    @Environment(\.layoutDirection) private var layoutDirection
-    
     @StateObject private var viewModel: ViewModel
     @ObservedObject private var state: SessionListScreenContent.ListItemDataState<ViewModel.Section, ViewModel.ListItem>
     
@@ -77,18 +71,6 @@ public struct SessionListScreen<ViewModel: SessionListScreenContent.ViewModelTyp
     public var body: some View {
         ZStack {
             listContent
-                .environment(
-                    \.layoutDirection,
-                    (dakinRtlFix ? (SNUIKit.isRTL ? .rightToLeft : .leftToRight) : layoutDirection)
-                )
-                .overlay(alignment: .top) {
-                    if dakinRtlProbe {
-                        Text("SwiftUI=\(layoutDirection == .rightToLeft ? "RTL" : "LTR") UIKit=\(SNUIKit.isRTL ? "RTL" : "LTR") fix=\(dakinRtlFix) \(Locale.current.identifier) \(Bundle.main.preferredLocalizations.joined(separator: ","))")  // stringlint:ignore
-                            .font(.system(size: 11))
-                            .foregroundColor(.red)
-                            .background(Color.white)
-                    }
-                }
                 /// **Note:** `safeAreaInset` rather than an overlay so the list is actually inset by the footer -
                 /// with an overlay the last row sits underneath it and can't be scrolled clear
                 .safeAreaInset(edge: .bottom, spacing: 0) {
