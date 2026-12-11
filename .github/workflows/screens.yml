@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   screens:
-    runs-on: macos-15  # arm64: Homebrew (for idb) no longer supports Intel
+    runs-on: macos-15-intel
     timeout-minutes: 60
     env:
       GH_TOKEN: ${{ github.token }}
@@ -26,11 +26,12 @@ jobs:
       - name: Select Xcode
         run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
 
+      # Homebrew no longer supports Intel Macs, so idb's companion comes from its release
       - name: Install idb
         run: |
-          brew tap facebook/fb
-          brew trust facebook/fb || true
-          brew install idb-companion
+          gh release download -R facebook/idb --pattern '*universal*.tar.gz' -O idb.tar.gz
+          mkdir idb && tar -xzf idb.tar.gz -C idb
+          echo "$(dirname "$(find "$PWD/idb" -name idb_companion -type f | head -1)")" >> "$GITHUB_PATH"
           pip3 install --break-system-packages fb-idb || pip3 install fb-idb
 
       - name: Get the app
