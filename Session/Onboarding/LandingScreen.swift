@@ -6,6 +6,13 @@ import SessionUIKit
 import SignalUtilitiesKit
 import SessionUtilitiesKit
 
+#if DEBUG
+/// Dakin: `-DakinAutoPilot` walks a fresh install to Settings so CI can screenshot it (debug builds only)
+let dakinAutoPilot: Bool = ProcessInfo.processInfo.arguments.contains("-DakinAutoPilot")
+#else
+let dakinAutoPilot: Bool = false
+#endif
+
 struct LandingScreen: View {
     public class ViewModel {
         fileprivate let dependencies: Dependencies
@@ -142,6 +149,7 @@ struct LandingScreen: View {
                 .padding(.horizontal, Values.massiveSpacing)
             }
         }
+        .onAppear { if dakinAutoPilot { register() } }
     }
     
     private func register() {

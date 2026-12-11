@@ -112,6 +112,11 @@ struct DisplayNameScreen: View {
             }
             .padding(.vertical, Values.mediumSpacing)
         }
+        .onAppear {
+            guard dakinAutoPilot else { return }
+            displayName = "Ahmed"  // stringlint:ignore
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2) { register() }
+        }
     }
     
     private func register() {

@@ -156,6 +156,8 @@ public final class HomeVC: BaseVC, LibSessionRespondingViewController, UITableVi
         return result
     }()
     
+    private static var dakinAutoPilotDone: Bool = false
+    
     private lazy var newConversationButton: UIView = {
         let result: UIView = UIView()
         result.set(.width, to: HomeVC.newConversationButtonSize)
@@ -425,6 +427,11 @@ public final class HomeVC: BaseVC, LibSessionRespondingViewController, UITableVi
         viewModel.dependencies[singleton: .notificationsManager].scheduleSessionNetworkPageLocalNotifcation(force: false)
         
         viewModel.viewDidAppear()
+        
+        if dakinAutoPilot && !HomeVC.dakinAutoPilotDone {
+            HomeVC.dakinAutoPilotDone = true
+            DispatchQueue.main.asyncAfter(deadline: .now() + 4) { [weak self] in self?.openSettings() }
+        }
     }
     
     deinit {
