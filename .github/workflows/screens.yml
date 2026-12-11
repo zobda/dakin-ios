@@ -29,10 +29,13 @@ jobs:
       # Homebrew no longer supports Intel Macs, so idb's companion comes from its release
       - name: Install idb
         run: |
-          gh release download -R facebook/idb --pattern '*universal*.tar.gz' -O idb.tar.gz
+          echo "::notice::idb assets: $(gh api repos/facebook/idb/releases/latest --jq '[.tag_name, (.assets[].name)] | join(" ")' 2>&1)"
+          gh release download -R facebook/idb --pattern '*universal*.tar.gz' -O idb.tar.gz 2>&1 | sed 's/^/::error::/'
           mkdir idb && tar -xzf idb.tar.gz -C idb
+          echo "::notice::companion: $(find "$PWD/idb" -name idb_companion -type f)" 
           echo "$(dirname "$(find "$PWD/idb" -name idb_companion -type f | head -1)")" >> "$GITHUB_PATH"
-          pip3 install --break-system-packages fb-idb || pip3 install fb-idb
+          pip3 install --break-system-packages fb-idb 2>&1 | tail -3 | sed 's/^/::notice::/'
+          idb_companion --version 2>&1 | head -3 | sed 's/^/::notice::/'
 
       - name: Get the app
         run: |
