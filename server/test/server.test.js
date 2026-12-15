@@ -5,12 +5,17 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
-import { createHash, createPrivateKey, createPublicKey, generateKeyPairSync, sign } from "node:crypto";
-import { handle, LIMITS } from "../src/index.js";
+import { readdirSync } from "node:fs";
+import { createHash, createPrivateKey, createPublicKey, generateKeyPairSync, randomBytes, sign } from "node:crypto";
+import { FIXED_CODE, handle, LIMITS } from "../src/index.js";
 import { bytesToHex, edToX25519, sha256Hex, signedMessage } from "../src/auth.js";
 import { isSpecial } from "../src/numbers.js";
 
-const SCHEMA = readFileSync(new URL("../schema.sql", import.meta.url), "utf8");
+const MIGRATIONS = new URL("../migrations/", import.meta.url);
+const SCHEMA = readdirSync(MIGRATIONS)
+  .sort()
+  .map((name) => readFileSync(new URL(name, MIGRATIONS), "utf8"))
+  .join("\n");
 
 // Minimal D1 shim: prepare().bind().run/first/all
 function d1() {
@@ -28,6 +33,17 @@ function d1() {
       };
       return stmt;
     },
+  };
+}
+
+function server() {
+  return {
+    DB: d1(),
+    PEPPER: randomBytes(32).toString("hex"),
+    SEAL_KEY: randomBytes(32).toString("hex"),
+    OTP_MODE: "fixed",
+    PAYMENT_MODE: "test",
+    EMAIL_DOMAIN: "example.test",
   };
 }
 
@@ -70,69 +86,174 @@ test("the Session ID comes from the signing key (matches libsodium's conversion)
   assert.equal(Buffer.from(edToX25519(raw)).toString("base64url"), expected);
 });
 
-test("random offer: six plain numbers, the same set when asked again", async () => {
-  const env = { DB: d1() };
+const PHONE = "+966500000001";
+const pin = () => ({ verifier: randomBytes(32).toString("hex"), box: randomBytes(44).toString("base64") });
+
+async function verifiedCaller(env, phone = PHONE) {
+  const who = account();
+  assert.equal((await call(env, who, "POST", "/v1/phone/send", { phone })).status, 200);
+  assert.equal((await call(env, who, "POST", "/v1/phone/verify", { code: FIXED_CODE })).status, 200);
+  return who;
+}
+
+async function signUp(env, phone = PHONE) {
+  const who = await verifiedCaller(env, phone);
+  const offer = await call(env, who, "POST", "/v1/numbers/offer", { hint: "ahmed" });
+  const number = offer.data.numbers[0];
+  const bought = await call(env, who, "POST", "/v1/purchase", {
+    plan: "random",
+    number,
+    email: offer.data.email,
+    payment: { kind: "test" },
+  });
+  assert.equal(bought.status, 200);
+  const secret = pin();
+  assert.equal((await call(env, who, "POST", "/v1/pin", secret)).status, 200);
+  return { who, number, email: offer.data.email, secret };
+}
+
+test("phone code: wrong codes count, the fifth ends the check, and nothing is offered before it", async () => {
+  const env = server();
   const a = account();
-  const first = await call(env, a, "POST", "/v1/numbers/offer");
+  assert.equal((await call(env, a, "POST", "/v1/numbers/offer")).status, 403);
+  await call(env, a, "POST", "/v1/phone/send", { phone: PHONE });
+  for (let i = 0; i < 4; i++) {
+    assert.deepEqual((await call(env, a, "POST", "/v1/phone/verify", { code: "000000" })).data, { error: "wrong_code" });
+  }
+  assert.deepEqual((await call(env, a, "POST", "/v1/phone/verify", { code: "000000" })).data, { error: "expired" });
+  // Even the right code is refused once the check has ended.
+  assert.equal((await call(env, a, "POST", "/v1/phone/verify", { code: FIXED_CODE })).status, 400);
+  // The phone is stored sealed, never as written.
+  const row = env.DB.raw.prepare("SELECT phone_enc, phone_hash FROM phone_checks").get();
+  assert.ok(!row.phone_enc.includes("966") && !row.phone_hash.includes("966"));
+});
+
+test("phone codes are limited per phone, whoever asks", async () => {
+  const env = server();
+  const statuses = [];
+  for (let i = 0; i <= LIMITS.phone_per_number; i++) {
+    statuses.push((await call(env, account(), "POST", "/v1/phone/send", { phone: PHONE })).status);
+  }
+  assert.equal(statuses.at(-1), 429);
+});
+
+test("random plan: six numbers and an email with digits, the same set when asked again", async () => {
+  const env = server();
+  const a = await verifiedCaller(env);
+  const first = await call(env, a, "POST", "/v1/numbers/offer", { hint: "ahmed" });
   assert.equal(first.status, 200);
   assert.equal(first.data.numbers.length, 6);
   assert.equal(first.data.price, 1500);
+  assert.match(first.data.email, /^ahmed[0-9]{4}$/);
   for (const n of first.data.numbers) assert.ok(/^[1-9]\d{5}$/.test(n) && !isSpecial(n));
-  const again = await call(env, a, "POST", "/v1/numbers/offer");
-  assert.deepEqual(again.data.numbers, first.data.numbers);
+  const again = await call(env, a, "POST", "/v1/numbers/offer", { hint: "other" });
+  assert.deepEqual(again.data, first.data);
 });
 
-test("claiming: only from your own offer, once, then lookup finds you", async () => {
-  const env = { DB: d1() };
-  const a = account();
-  const b = account();
+test("purchase: only your own offer, test payment only, then the number is yours", async () => {
+  const env = server();
+  const a = await verifiedCaller(env);
+  const b = await verifiedCaller(env, "+966500000002");
   const offerA = await call(env, a, "POST", "/v1/numbers/offer");
   const pick = offerA.data.numbers[2];
+  const order = { plan: "random", number: pick, email: offerA.data.email, payment: { kind: "test" } };
 
-  const stolen = await call(env, b, "POST", "/v1/numbers/claim", { number: pick, kind: "random" });
-  assert.equal(stolen.status, 409);
+  assert.equal((await call(env, b, "POST", "/v1/purchase", order)).status, 409);
+  assert.equal((await call(env, a, "POST", "/v1/purchase", { ...order, payment: { kind: "apple" } })).status, 402);
+  assert.equal((await call(env, a, "POST", "/v1/purchase", { ...order, payment: { kind: "test" }, price: 0 })).status, 200);
+  assert.equal((await call(env, a, "POST", "/v1/purchase", order)).status, 409);
 
-  const mine = await call(env, a, "POST", "/v1/numbers/claim", { number: pick, kind: "random" });
-  assert.deepEqual(mine.data, { number: pick, kind: "random" });
-  // The other offered numbers are released.
-  const left = env.DB.raw.prepare("SELECT COUNT(*) AS c FROM numbers").get().c;
-  assert.equal(left, 1);
-
-  const twice = await call(env, a, "POST", "/v1/numbers/claim", { number: offerA.data.numbers[3], kind: "random" });
-  assert.equal(twice.status, 409);
-
-  const me = await call(env, a, "GET", "/v1/me");
-  assert.equal(me.data.number, pick);
-  const found = await call(env, b, "GET", `/v1/lookup?number=${pick}`);
-  assert.equal(found.data.sessionId, "05" + bytesToHex(edToX25519(a.raw)));
-
-  // Price recorded by the server, as a test purchase.
+  // The other offered numbers are released, and the price is the server's.
+  assert.equal(env.DB.raw.prepare("SELECT COUNT(*) AS c FROM numbers").get().c, 1);
   const purchase = env.DB.raw.prepare("SELECT amount_halalas, status FROM purchases").get();
   assert.deepEqual({ ...purchase }, { amount_halalas: 1500, status: "test" });
+
+  const me = await call(env, a, "GET", "/v1/me");
+  assert.deepEqual(me.data, { number: pick, email: offerA.data.email, domain: "example.test" });
+  const found = await call(env, b, "GET", `/v1/lookup?number=${pick}`);
+  assert.equal(found.data.sessionId, "05" + bytesToHex(edToX25519(a.raw)));
 });
 
-test("special numbers: check and claim any free number, never a taken one", async () => {
-  const env = { DB: d1() };
-  const a = account();
-  const b = account();
+test("special plan: any free number and a letters-only email, checked first", async () => {
+  const env = server();
+  const a = await verifiedCaller(env);
+  const b = await verifiedCaller(env, "+966500000002");
   assert.equal((await call(env, a, "GET", "/v1/numbers/check?number=777777")).data.available, true);
-  assert.equal((await call(env, a, "POST", "/v1/numbers/claim", { number: "777777", kind: "special" })).status, 200);
+  assert.equal((await call(env, a, "GET", "/v1/emails/check?address=ahmed")).data.available, true);
+  assert.equal((await call(env, a, "GET", "/v1/emails/check?address=ahmed1")).status, 400);
+  assert.equal((await call(env, a, "GET", "/v1/emails/check?address=admin")).status, 400);
+  const order = { plan: "special", number: "777777", email: "ahmed", payment: { kind: "test" } };
+  assert.equal((await call(env, a, "POST", "/v1/purchase", order)).status, 200);
   assert.equal((await call(env, b, "GET", "/v1/numbers/check?number=777777")).data.available, false);
-  assert.equal((await call(env, b, "POST", "/v1/numbers/claim", { number: "777777", kind: "special" })).status, 409);
+  assert.equal((await call(env, b, "GET", "/v1/emails/check?address=ahmed")).data.available, false);
+  assert.equal((await call(env, b, "POST", "/v1/purchase", { ...order, number: "888888" })).status, 409);
+  // The failed order left nothing behind.
+  assert.equal((await call(env, b, "GET", "/v1/numbers/check?number=888888")).data.available, true);
+});
+
+test("PIN: set once after paying, and the server keeps neither the PIN verifier nor the backup as sent", async () => {
+  const env = server();
+  const a = account();
+  assert.equal((await call(env, a, "POST", "/v1/pin", pin())).status, 409);
+  const { who, secret } = await signUp(env);
+  assert.equal((await call(env, who, "POST", "/v1/pin", pin())).status, 409);
+  const row = env.DB.raw.prepare("SELECT pin_hash, seed_box FROM accounts").get();
+  assert.notEqual(row.pin_hash, secret.verifier);
+  assert.notEqual(row.seed_box, secret.box);
+});
+
+test("login from a new phone: number + PIN returns the backup; wrong PINs lock the number", async () => {
+  const env = server();
+  const { number, email, secret } = await signUp(env);
+  const phone2 = account();
+  const ok = await call(env, phone2, "POST", "/v1/login", { number, verifier: secret.verifier });
+  assert.deepEqual(ok.data, { box: secret.box, number, email, domain: "example.test" });
+
+  const unknown = await call(env, phone2, "POST", "/v1/login", { number: "482917", verifier: secret.verifier });
+  const wrong = await call(env, phone2, "POST", "/v1/login", { number, verifier: pin().verifier });
+  assert.deepEqual(unknown.data, wrong.data); // no hint whether the number exists
+
+  for (let i = 2; i <= 5; i++) await call(env, phone2, "POST", "/v1/login", { number, verifier: pin().verifier });
+  assert.equal((await call(env, phone2, "POST", "/v1/login", { number, verifier: secret.verifier })).status, 423);
+  assert.equal(env.DB.raw.prepare("SELECT COUNT(*) AS c FROM audit_log WHERE suspicious = 1").get().c, 1);
+  // After the lock time the right PIN works again.
+  const later = await call(env, phone2, "POST", "/v1/login", { number, verifier: secret.verifier }, { now: NOW + 16 * 60 });
+  assert.equal(later.status, 200);
+});
+
+test("forgotten PIN: a phone code moves the number to a new key with a new PIN", async () => {
+  const env = server();
+  const { who, number, email } = await signUp(env);
+  const fresh = account();
+  assert.equal((await call(env, fresh, "POST", "/v1/recover/complete", { number, ...pin() })).status, 403);
+  // Same answer for a number that doesn't exist.
+  assert.deepEqual((await call(env, fresh, "POST", "/v1/recover/send", { number: "482917" })).data, { sent: true });
+  assert.deepEqual((await call(env, fresh, "POST", "/v1/recover/send", { number })).data, { sent: true });
+  assert.equal((await call(env, fresh, "POST", "/v1/recover/verify", { number, code: FIXED_CODE })).status, 200);
+  const next = pin();
+  const moved = await call(env, fresh, "POST", "/v1/recover/complete", { number, ...next });
+  assert.deepEqual(moved.data, { number, email, domain: "example.test" });
+
+  const found = await call(env, who, "GET", `/v1/lookup?number=${number}`);
+  assert.equal(found.data.sessionId, "05" + bytesToHex(edToX25519(fresh.raw)));
+  assert.deepEqual((await call(env, who, "GET", "/v1/me")).data.number, null);
+  const relog = await call(env, account(), "POST", "/v1/login", { number, verifier: next.verifier });
+  assert.equal(relog.data.box, next.box);
 });
 
 test("bad input gets short generic errors", async () => {
-  const env = { DB: d1() };
+  const env = server();
   const a = account();
   for (const n of ["12345", "012345", "abcdef", "1234567"]) {
     assert.deepEqual((await call(env, a, "GET", `/v1/lookup?number=${n}`)).data, { error: "invalid" });
   }
   assert.equal((await call(env, a, "GET", "/v1/lookup?number=555555")).status, 404);
-  assert.equal((await call(env, a, "POST", "/v1/numbers/claim", { number: "123456", kind: "gold" })).status, 400);
+  assert.equal((await call(env, a, "POST", "/v1/purchase", { plan: "gold", number: "123456" })).status, 400);
+  assert.equal((await call(env, a, "POST", "/v1/phone/send", { phone: "0500000000" })).status, 400);
 });
 
 test("unsigned, tampered or stale requests are refused and logged", async () => {
-  const env = { DB: d1() };
+  const env = server();
   const a = account();
   const stale = await call(env, a, "GET", "/v1/me", null, { time: NOW - 1000 });
   assert.equal(stale.status, 401);
@@ -154,7 +275,7 @@ test("unsigned, tampered or stale requests are refused and logged", async () => 
 });
 
 test("rate limits per caller, with a suspicious log entry", async () => {
-  const env = { DB: d1() };
+  const env = server();
   const a = account();
   const statuses = [];
   for (let i = 0; i <= LIMITS.lookup; i++) statuses.push((await call(env, a, "GET", "/v1/lookup?number=555555")).status);

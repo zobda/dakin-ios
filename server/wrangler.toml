@@ -7,3 +7,10 @@ compatibility_date = "2026-12-01"
 binding = "DB"
 database_name = "dakin"
 database_id = "2c127d37-3021-4975-bc16-56b03ec7f4a7"
+migrations_dir = "migrations"
+
+# Part one: a fixed phone code and test payments. Not secrets.
+[vars]
+OTP_MODE = "fixed"
+PAYMENT_MODE = "test"
+EMAIL_DOMAIN = "[الدومين]"
