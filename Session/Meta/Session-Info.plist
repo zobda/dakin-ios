@@ -10,6 +10,8 @@
 	<string>ar</string>
 	<key>CFBundleDisplayName</key>
 	<string>Dakin</string>
+	<key>DakinAPIBaseURL</key>
+	<string>https://dakin-api.dakin-server.workers.dev</string>
 	<key>CFBundleExecutable</key>
 	<string>${EXECUTABLE_NAME}</string>
 	<key>CFBundleGetInfoString</key>

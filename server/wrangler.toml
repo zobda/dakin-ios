@@ -1,4 +1,4 @@
-# Dakin server. No secrets here: the database id is filled in when the database is created.
+# Dakin server. No secrets here: the database id is not a secret.
 name = "dakin-api"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
@@ -6,4 +6,4 @@ compatibility_date = "2026-12-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "dakin"
-database_id = "SET_WHEN_CREATED"
+database_id = "2c127d37-3021-4975-bc16-56b03ec7f4a7"
