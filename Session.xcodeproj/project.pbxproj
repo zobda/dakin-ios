@@ -156,12 +156,10 @@
 		942256802C23F8BB00C0FDBF /* StartConversationScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9422567D2C23F8BB00C0FDBF /* StartConversationScreen.swift */; };
 		942256812C23F8BB00C0FDBF /* NewMessageScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9422567E2C23F8BB00C0FDBF /* NewMessageScreen.swift */; };
 		942256822C23F8BB00C0FDBF /* InviteAFriendScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9422567F2C23F8BB00C0FDBF /* InviteAFriendScreen.swift */; };
-		942256882C23F8C800C0FDBF /* PNModeScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 942256832C23F8C700C0FDBF /* PNModeScreen.swift */; };
-		DA00000000000000000A0004 /* DakinNumberScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA00000000000000000A0003 /* DakinNumberScreen.swift */; };
 		DA00000000000000000A0002 /* DakinAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA00000000000000000A0001 /* DakinAPI.swift */; };
+		DA00000000000000000A0006 /* DakinSignup.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA00000000000000000A0005 /* DakinSignup.swift */; };
 		942256892C23F8C800C0FDBF /* LandingScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 942256842C23F8C700C0FDBF /* LandingScreen.swift */; };
 		9422568A2C23F8C800C0FDBF /* LoadingScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 942256852C23F8C700C0FDBF /* LoadingScreen.swift */; };
-		9422568B2C23F8C800C0FDBF /* LoadAccountScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 942256862C23F8C700C0FDBF /* LoadAccountScreen.swift */; };
 		9422568C2C23F8C800C0FDBF /* DisplayNameScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 942256872C23F8C700C0FDBF /* DisplayNameScreen.swift */; };
 		942256942C23F8DD00C0FDBF /* ActivityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9422568D2C23F8DD00C0FDBF /* ActivityView.swift */; };
 		942256952C23F8DD00C0FDBF /* AttributedText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9422568E2C23F8DD00C0FDBF /* AttributedText.swift */; };
@@ -1957,12 +1955,10 @@
 		9422567D2C23F8BB00C0FDBF /* StartConversationScreen.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StartConversationScreen.swift; sourceTree = "<group>"; };
 		9422567E2C23F8BB00C0FDBF /* NewMessageScreen.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NewMessageScreen.swift; sourceTree = "<group>"; };
 		9422567F2C23F8BB00C0FDBF /* InviteAFriendScreen.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = InviteAFriendScreen.swift; sourceTree = "<group>"; };
-		942256832C23F8C700C0FDBF /* PNModeScreen.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PNModeScreen.swift; sourceTree = "<group>"; };
-		DA00000000000000000A0003 /* DakinNumberScreen.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DakinNumberScreen.swift; sourceTree = "<group>"; };
 		DA00000000000000000A0001 /* DakinAPI.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DakinAPI.swift; sourceTree = "<group>"; };
+		DA00000000000000000A0005 /* DakinSignup.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DakinSignup.swift; sourceTree = "<group>"; };
 		942256842C23F8C700C0FDBF /* LandingScreen.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LandingScreen.swift; sourceTree = "<group>"; };
 		942256852C23F8C700C0FDBF /* LoadingScreen.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LoadingScreen.swift; sourceTree = "<group>"; };
-		942256862C23F8C700C0FDBF /* LoadAccountScreen.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LoadAccountScreen.swift; sourceTree = "<group>"; };
 		942256872C23F8C700C0FDBF /* DisplayNameScreen.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DisplayNameScreen.swift; sourceTree = "<group>"; };
 		9422568D2C23F8DD00C0FDBF /* ActivityView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ActivityView.swift; sourceTree = "<group>"; };
 		9422568E2C23F8DD00C0FDBF /* AttributedText.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AttributedText.swift; sourceTree = "<group>"; };
@@ -4176,11 +4172,9 @@
 			children = (
 				942256872C23F8C700C0FDBF /* DisplayNameScreen.swift */,
 				942256842C23F8C700C0FDBF /* LandingScreen.swift */,
-				942256862C23F8C700C0FDBF /* LoadAccountScreen.swift */,
 				942256852C23F8C700C0FDBF /* LoadingScreen.swift */,
-				942256832C23F8C700C0FDBF /* PNModeScreen.swift */,
-				DA00000000000000000A0003 /* DakinNumberScreen.swift */,
 				DA00000000000000000A0001 /* DakinAPI.swift */,
+				DA00000000000000000A0005 /* DakinSignup.swift */,
 				B85357BE23A1AE0800AAF6CD /* SeedReminderView.swift */,
 				B8D0A26825E4A2C200C1835E /* Onboarding.swift */,
 			);
@@ -8210,7 +8204,6 @@
 				7B1B52DF28580D51006069F2 /* EmojiPickerCollectionView.swift in Sources */,
 				FD71165228E410BE00B47552 /* SessionTableSection.swift in Sources */,
 				C3D0972B2510499C00F6E3E4 /* BackgroundPoller.swift in Sources */,
-				9422568B2C23F8C800C0FDBF /* LoadAccountScreen.swift in Sources */,
 				9422569D2C23F8F000C0FDBF /* RecoveryPasswordScreen.swift in Sources */,
 				FD71164828E2CE8700B47552 /* SessionCell+AccessoryView.swift in Sources */,
 				B80A579F23DFF1F300876683 /* NewClosedGroupVC.swift in Sources */,
@@ -8285,9 +8278,8 @@
 				7BAADFCC27B0EF23007BCF92 /* CallVideoView.swift in Sources */,
 				942256892C23F8C800C0FDBF /* LandingScreen.swift in Sources */,
 				B8CCF63F23975CFB0091D419 /* JoinOpenGroupVC.swift in Sources */,
-				942256882C23F8C800C0FDBF /* PNModeScreen.swift in Sources */,
-				DA00000000000000000A0004 /* DakinNumberScreen.swift in Sources */,
 				DA00000000000000000A0002 /* DakinAPI.swift in Sources */,
+				DA00000000000000000A0006 /* DakinSignup.swift in Sources */,
 				FD7443422D07A27E00862443 /* SyncPushTokensJob.swift in Sources */,
 				7B3A3934298882D6002FE4AC /* SessionCarouselViewDelegate.swift in Sources */,
 				45B5360E206DD8BB00D61655 /* UIResponder+OWS.swift in Sources */,

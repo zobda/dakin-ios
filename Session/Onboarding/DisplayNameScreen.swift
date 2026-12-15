@@ -31,7 +31,7 @@ struct DisplayNameScreen: View {
                 Spacer(minLength: 0)
                 
                 let title: String = (initialFlow == .register ?
-                    "displayNamePick".localized() :
+                    "dakinNameTitle".localized() :
                     "displayNameNew".localized()
                 )
                 Text(title)
@@ -43,7 +43,7 @@ struct DisplayNameScreen: View {
                     .frame(maxHeight: 2 * Values.mediumSpacing)
                 
                 let explanation: String = (initialFlow == .register ?
-                    "displayNameDescription".localized() :
+                    "dakinNameDescription".localized() :
                     "displayNameErrorNew".localized()
                 )
                 Text(explanation)
@@ -88,7 +88,7 @@ struct DisplayNameScreen: View {
                 Button {
                     register()
                 } label: {
-                    Text("theContinue".localized())
+                    Text((initialFlow == .register ? "next" : "theContinue").localized())
                         .bold()
                         .font(.system(size: Values.smallFontSize))
                         .foregroundColor(themeColor: .sessionButton_text)
@@ -174,13 +174,15 @@ struct DisplayNameScreen: View {
                 }
             }
             
-            /// Need to get the PN mode if registering
+            /// Dakin: the plan comes next, or straight to the end after a forgotten sign-in code
             await MainActor.run {
-                let viewController: SessionHostingViewController = SessionHostingViewController(
-                    rootView: PNModeScreen(initialFlow: initialFlow, using: dependencies)
-                )
-                viewController.setUpNavBarSessionIcon()
-                self.host.controller?.navigationController?.pushViewController(viewController, animated: true)
+                if DakinSignup.current.recoverNumber != nil {
+                    dakinPush(DakinDoneScreen(dependencies: dependencies), from: host)
+                }
+                else {
+                    DakinSignup.current.displayName = displayName
+                    dakinPush(DakinPlanScreen(dependencies: dependencies), from: host)
+                }
             }
         }
     }

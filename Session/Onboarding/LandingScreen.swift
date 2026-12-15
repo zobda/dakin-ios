@@ -24,7 +24,7 @@ struct LandingScreen: View {
             self.onOnboardingComplete = onOnboardingComplete
         }
         
-        fileprivate func setupFor(flow: Onboarding.Flow) async {
+        func setupFor(flow: Onboarding.Flow) async {
             /// Reset the Onboarding cache to create a new user (in case the user previously went back)
             let onboarding: Onboarding.Manager = Onboarding.Manager(flow: flow, using: dependencies)
             try? await onboarding.loadInitialState()
@@ -60,7 +60,7 @@ struct LandingScreen: View {
             ) {
                 Spacer(minLength: 0)
                 
-                Text("onboardingBubblePrivacyInYourPocket".localized())
+                Text("dakinWelcomeTitle".localized())
                     .bold()
                     .font(.system(size: Values.veryLargeFontSize))
                     .foregroundColor(themeColor: .textPrimary)
@@ -76,7 +76,7 @@ struct LandingScreen: View {
                 Spacer(minLength: 0)
             }
             .padding(.vertical, Values.mediumSpacing)
-            .padding(.bottom, 3 * Values.largeButtonHeight)
+            .padding(.bottom, 4 * Values.largeButtonHeight)
             
             VStack(
                 alignment: .center,
@@ -133,6 +133,18 @@ struct LandingScreen: View {
                 .padding(.horizontal, Values.massiveSpacing)
                 
                 Button {
+                    browseAsGuest()
+                } label: {
+                    Text("dakinGuest".localized())
+                        .bold()
+                        .font(.system(size: Values.smallFontSize))
+                        .foregroundColor(themeColor: .textPrimary)
+                        .frame(maxWidth: .infinity, alignment: .center)
+                }
+                .accessibility(Accessibility(identifier: "Browse as guest button", label: "Browse as guest button"))
+                .padding(.horizontal, Values.massiveSpacing)
+                
+                Button {
                     openLegalUrl()
                 } label: {
                     let attributedText: ThemedAttributedString = "onboardingTosPrivacy"
@@ -149,33 +161,33 @@ struct LandingScreen: View {
                 .padding(.horizontal, Values.massiveSpacing)
             }
         }
-        .onAppear { if dakinAutoPilot { register() } }
+        .onAppear { dakinAutoStep(after: 10) { register() } }
     }
     
+    /// Dakin: phone, code, name, plan, number and email, payment, sign-in code, done
     private func register() {
+        DakinSignup.current = DakinSignup()
         Task(priority: .userInitiated) {
             await viewModel.setupFor(flow: .register)
             await MainActor.run {
-                let viewController: SessionHostingViewController = SessionHostingViewController(
-                    rootView: DisplayNameScreen(flow: .register, using: viewModel.dependencies)
-                )
-                viewController.setUpNavBarSessionIcon()
-                self.host.controller?.navigationController?.pushViewController(viewController, animated: true)
+                dakinPush(DakinPhoneScreen(dependencies: viewModel.dependencies), from: host)
             }
         }
     }
     
+    /// Dakin: the six-digit number and the sign-in code replace Session's recovery password here
     private func restore() {
-        Task(priority: .userInitiated) {
-            await viewModel.setupFor(flow: .restore)
-            await MainActor.run {
-                let viewController: SessionHostingViewController = SessionHostingViewController(
-                    rootView: LoadAccountScreen(flow: .restore, using: viewModel.dependencies)
-                )
-                viewController.setNavBarTitle("loadAccount".localized())
-                self.host.controller?.navigationController?.pushViewController(viewController, animated: true)
-            }
-        }
+        DakinSignup.current = DakinSignup()
+        dakinPush(
+            DakinLoginScreen(dependencies: viewModel.dependencies) { [viewModel] flow in
+                await viewModel.setupFor(flow: flow)
+            },
+            from: host
+        )
+    }
+    
+    private func browseAsGuest() {
+        dakinPush(DakinGuestScreen(onRegister: register), from: host)
     }
     
     private func openLegalUrl() {
@@ -223,28 +235,15 @@ struct FakeChat: View {
         self.dependencies = dependencies
     }
     
+    /// Dakin: what the app does, as a short chat
     let chatBubbles: [ChatBubble] = [
-        ChatBubble(
-            text: "onboardingBubbleWelcomeToSession"
-                .put(key: "emoji", value: "👋")
-                .localized(),
-            outgoing: false
-        ),
-        ChatBubble(
-            text: "onboardingBubbleSessionIsEngineered"
-                .localized(),
-            outgoing: true
-        ),
-        ChatBubble(
-            text: "onboardingBubbleNoPhoneNumber".localized(),
-            outgoing: false
-        ),
-        ChatBubble(
-            text: "onboardingBubbleCreatingAnAccountIsEasy"
-                .put(key: "emoji", value: "👇")
-                .localized(),
-            outgoing: true
-        )
+        ChatBubble(text: "dakinBubble1".localized(), outgoing: false),
+        ChatBubble(text: "dakinBubble2".localized(), outgoing: true),
+        ChatBubble(text: "dakinBubble3".localized(), outgoing: false),
+        ChatBubble(text: "dakinBubble4".localized(), outgoing: false),
+        ChatBubble(text: "dakinBubble5".localized(), outgoing: true),
+        ChatBubble(text: "dakinBubble6".localized(), outgoing: false),
+        ChatBubble(text: "dakinBubble7".localized(), outgoing: false)
     ]
     
     var body: some View {
@@ -275,23 +274,24 @@ struct FakeChat: View {
             }
             .frame(maxWidth: .infinity)
             .frame(
-                height: 320,
+                height: 360,
                 alignment: .bottom
             )
             .padding(.horizontal, 36)
         }
+        .clipped()
         .fixedSize(horizontal: false, vertical: true)
         .onAppear {
-            guard numberOfBubblesShown < 4 else { return }
+            guard numberOfBubblesShown < chatBubbles.count else { return }
             
             Timer.scheduledTimerOnMainThread(withTimeInterval: 0.2, repeats: false) { _ in
                 withAnimation(.spring().speed(0.68)) {
                     numberOfBubblesShown = 1
                 }
-                Timer.scheduledTimerOnMainThread(withTimeInterval: 1.5, repeats: true) { timer in
+                Timer.scheduledTimerOnMainThread(withTimeInterval: 1.2, repeats: true) { timer in
                     withAnimation(.spring().speed(0.68)) {
                         numberOfBubblesShown += 1
-                        if numberOfBubblesShown >= 4 {
+                        if numberOfBubblesShown >= chatBubbles.count {
                             timer.invalidate()
                         }
                     }
