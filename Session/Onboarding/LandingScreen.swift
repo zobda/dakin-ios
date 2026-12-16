@@ -226,6 +226,7 @@ struct ChatBubble: View {
         Text(text)
             .foregroundColor(themeColor: (outgoing ? .messageBubble_outgoingText : .messageBubble_incomingText))
             .font(.system(size: 16))
+            .fixedSize(horizontal: false, vertical: true)
             .padding(.all, 12)
             .backgroundColor(themeColor: (outgoing ?
                 .messageBubble_outgoingBackground :

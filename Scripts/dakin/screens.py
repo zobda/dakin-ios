@@ -40,8 +40,10 @@ def fresh(appearance):
 
 
 def shots(prefix, seconds, step):
+    """Shoots on the clock: a screenshot itself takes a few seconds, so sleeping a fixed step drifts."""
+    start = time.time()
     for index in range(seconds // step):
-        time.sleep(step)
+        time.sleep(max(0, start + (index + 1) * step - time.time()))
         shot(f"{prefix}-{index + 1:02d}")
 
 
@@ -60,7 +62,7 @@ def saved_number():
 # 1. A new account on the random plan: each step waits about 6 seconds, a shot every 3 catches each one
 fresh("light")
 launch()
-shots("light", 96, 3 if LANG == "ar" else 6)
+shots("light", 120, 3 if LANG == "ar" else 6)
 
 if LANG == "ar":
     # 2. Signing in with that number on a fresh install, in dark mode
@@ -69,12 +71,12 @@ if LANG == "ar":
     if number:
         fresh("dark")
         launch("-DakinAutoLogin", number)
-        shots("login", 60, 4)
+        shots("login", 70, 4)
 
     # 3. A new account on the special plan
     fresh("light")
     launch("-DakinAutoPlan", "special")
-    shots("special", 96, 4)
+    shots("special", 120, 4)
 else:
     simctl("ui", UDID, "appearance", "dark")
     launch()

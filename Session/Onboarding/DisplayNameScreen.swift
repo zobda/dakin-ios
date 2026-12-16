@@ -115,7 +115,7 @@ struct DisplayNameScreen: View {
         .onAppear {
             guard dakinAutoPilot else { return }
             displayName = "Ahmed"  // stringlint:ignore
-            DispatchQueue.main.asyncAfter(deadline: .now() + 6) { register() }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 8) { register() }
         }
     }
     

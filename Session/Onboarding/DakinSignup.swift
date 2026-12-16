@@ -35,7 +35,7 @@ final class DakinSignup {
 }
 
 /// Debug-only: walks each step on its own so CI can screenshot it
-func dakinAutoStep(after seconds: Double = 6, _ action: @escaping () -> Void) {
+func dakinAutoStep(after seconds: Double = 8, _ action: @escaping () -> Void) {
     guard dakinAutoPilot else { return }
 
     DispatchQueue.main.asyncAfter(deadline: .now() + seconds, execute: action)
@@ -1145,7 +1145,8 @@ struct DakinLoginScreen: View {
                     email: result.login.email.map { "\($0)@\(result.login.domain ?? "")" },
                     using: dependencies
                 )
-                await dependencies[singleton: .onboarding].setUseAPNS(true)
+                /// The system's notification prompt would cover the screenshot run
+                await dependencies[singleton: .onboarding].setUseAPNS(!dakinAutoPilot)
 
                 await MainActor.run {
                     isBusy = false
