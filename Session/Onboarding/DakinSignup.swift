@@ -35,7 +35,7 @@ final class DakinSignup {
 }
 
 /// Debug-only: walks each step on its own so CI can screenshot it
-func dakinAutoStep(after seconds: Double = 3, _ action: @escaping () -> Void) {
+func dakinAutoStep(after seconds: Double = 6, _ action: @escaping () -> Void) {
     guard dakinAutoPilot else { return }
 
     DispatchQueue.main.asyncAfter(deadline: .now() + seconds, execute: action)
@@ -489,7 +489,10 @@ struct DakinPlanScreen: View {
                 )
             }
         }
-        .onAppear { dakinAutoStep { next() } }
+        .onAppear {
+            if dakinAutoSpecial { dakinAutoStep(after: 2) { plan = .special } }
+            dakinAutoStep { next() }
+        }
     }
 
     private func next() {
@@ -665,6 +668,20 @@ struct DakinSpecialScreen: View {
                 }
             }
         }
+        .onAppear {
+            /// Debug-only: a number and email nobody has, checked, then on to payment
+            dakinAutoStep {
+                let stamp: Int = Int(Date().timeIntervalSince1970)
+                number = "\(700000 + stamp % 200000)"
+                email = String(String(stamp, radix: 26).compactMap { character -> Character? in
+                    guard let value: Int = Int(String(character), radix: 26) else { return nil }
+
+                    return Character(UnicodeScalar(UInt8(97 + value)))
+                })
+                check()
+                dakinAutoStep { next() }
+            }
+        }
     }
 
     private var cleanNumber: String { dakinDigits(number) }
@@ -800,6 +817,14 @@ struct DakinPaymentScreen: View {
         .padding(.vertical, Values.mediumSpacing)
     }
 
+    /// Debug-only: the screenshot run reads the number back to test signing in on a fresh install
+    private static func saveForAutoPilot(_ number: String?) {
+        guard dakinAutoPilot, let number: String = number else { return }
+
+        let folder: URL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        try? number.write(to: folder.appendingPathComponent("dakin-autopilot-number.txt"), atomically: true, encoding: .utf8)  // stringlint:ignore
+    }
+
     /// Part one: a test payment the server records with its own price. Apple in-app purchase, with the
     /// receipt checked on the server, replaces it once the Apple Developer account is open.
     private func pay() {
@@ -814,6 +839,7 @@ struct DakinPaymentScreen: View {
                     using: dependencies
                 )
                 DakinNumberStore.set(owned: owned, using: dependencies)
+                Self.saveForAutoPilot(owned.number)
                 await MainActor.run {
                     isBusy = false
                     dakinPush(DakinPinScreen(dependencies: dependencies), from: host)
@@ -1063,6 +1089,15 @@ struct DakinLoginScreen: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .disabled(isBusy)
+            }
+        }
+        .onAppear {
+            guard let autoNumber: String = dakinAutoLogin else { return }
+
+            dakinAutoStep {
+                number = autoNumber
+                pin = "246810"  // stringlint:ignore
+                login()
             }
         }
     }

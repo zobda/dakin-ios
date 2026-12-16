@@ -33,18 +33,50 @@ def launch(*extra):
     simctl("launch", UDID, BUNDLE, "-AppleLanguages", f"({LANG})", "-AppleLocale", LANG, "-DakinAutoPilot", *extra)
 
 
-simctl("uninstall", UDID, BUNDLE)
-simctl("install", UDID, APP)
-simctl("ui", UDID, "appearance", "light")
+def fresh(appearance):
+    simctl("uninstall", UDID, BUNDLE)
+    simctl("install", UDID, APP)
+    simctl("ui", UDID, "appearance", appearance)
 
-# The auto-pilot walks every sign-up step a few seconds apart; a shot every 3 seconds catches each one
-launch()
-step = 3 if LANG == "ar" else 6
-for index in range(66 // step):
-    time.sleep(step)
-    shot(f"light-{index + 1:02d}")
 
-simctl("ui", UDID, "appearance", "dark")
+def shots(prefix, seconds, step):
+    for index in range(seconds // step):
+        time.sleep(step)
+        shot(f"{prefix}-{index + 1:02d}")
+
+
+def saved_number():
+    """The auto-pilot writes the number it bought into the app's Documents folder."""
+    result = subprocess.run(
+        ["xcrun", "simctl", "get_app_container", UDID, BUNDLE, "data"], capture_output=True, text=True, check=False
+    )
+    try:
+        with open(os.path.join(result.stdout.strip(), "Documents", "dakin-autopilot-number.txt")) as file:
+            return file.read().strip()
+    except OSError:
+        return None
+
+
+# 1. A new account on the random plan: each step waits about 6 seconds, a shot every 3 catches each one
+fresh("light")
 launch()
-time.sleep(70)
-shot("dark-settings")
+shots("light", 96, 3 if LANG == "ar" else 6)
+
+if LANG == "ar":
+    # 2. Signing in with that number on a fresh install, in dark mode
+    number = saved_number()
+    print("number", number, flush=True)
+    if number:
+        fresh("dark")
+        launch("-DakinAutoLogin", number)
+        shots("login", 60, 4)
+
+    # 3. A new account on the special plan
+    fresh("light")
+    launch("-DakinAutoPlan", "special")
+    shots("special", 96, 4)
+else:
+    simctl("ui", UDID, "appearance", "dark")
+    launch()
+    time.sleep(90)
+    shot("dark-settings")

@@ -9,8 +9,20 @@ import SessionUtilitiesKit
 #if DEBUG
 /// Dakin: `-DakinAutoPilot` walks a fresh install to Settings so CI can screenshot it (debug builds only)
 let dakinAutoPilot: Bool = ProcessInfo.processInfo.arguments.contains("-DakinAutoPilot")
+/// `-DakinAutoLogin <number>` signs in with that number instead; `-DakinAutoPlan special` picks the special plan
+let dakinAutoLogin: String? = dakinAutoArgument("-DakinAutoLogin")
+let dakinAutoSpecial: Bool = (dakinAutoArgument("-DakinAutoPlan") == "special")
+
+private func dakinAutoArgument(_ name: String) -> String? {
+    let arguments: [String] = ProcessInfo.processInfo.arguments
+    guard let index: Int = arguments.firstIndex(of: name), index + 1 < arguments.count else { return nil }
+
+    return arguments[index + 1]
+}
 #else
 let dakinAutoPilot: Bool = false
+let dakinAutoLogin: String? = nil
+let dakinAutoSpecial: Bool = false
 #endif
 
 struct LandingScreen: View {
@@ -161,7 +173,7 @@ struct LandingScreen: View {
                 .padding(.horizontal, Values.massiveSpacing)
             }
         }
-        .onAppear { dakinAutoStep(after: 10) { register() } }
+        .onAppear { dakinAutoStep(after: 12) { (dakinAutoLogin != nil ? restore() : register()) } }
     }
     
     /// Dakin: phone, code, name, plan, number and email, payment, sign-in code, done
